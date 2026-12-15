@@ -21,6 +21,9 @@
     name: 'Barista Admin (Demo)',
   };
 
+  const FEATURED_PRODUCT_ID = 'kopi-susu-gula-aren';
+  const HERO_SIGNATURE_PRICES = { ice: 15000, hot: 13000 };
+
   const IMAGE_PRESETS = [
     { label: 'Kopi Susu Gula Aren', path: 'assets/menu/kopi-susu-gula-aren.jpg' },
     { label: 'Es Kopi Klepon', path: 'assets/menu/es-kopi-klepon.jpg' },
@@ -178,13 +181,13 @@
     },
   ];
 
-  function safeRead(key, fallback) {
+  function safeRead(key) {
     try {
       const raw = global.localStorage.getItem(key);
-      if (raw === null) return null;
-      return JSON.parse(raw);
+      if (raw === null) return { ok: true, value: null };
+      return { ok: true, value: JSON.parse(raw) };
     } catch (err) {
-      return { __error: err.message || 'Gagal membaca localStorage', fallback };
+      return { ok: false, error: err.message || 'Gagal membaca localStorage' };
     }
   }
 
@@ -197,6 +200,16 @@
     }
   }
 
+  function upsertById(list, item) {
+    const idx = list.findIndex((entry) => entry.id === item.id);
+    if (idx >= 0) {
+      list[idx] = item;
+    } else {
+      list.unshift(item);
+    }
+    return list;
+  }
+
   function slugify(text) {
     return String(text || 'item')
       .toLowerCase()
@@ -207,26 +220,24 @@
 
   function ensureSeeded() {
     const existingProducts = safeRead(STORAGE_KEYS.products);
-    if (existingProducts === null) {
+    if (existingProducts.ok && existingProducts.value === null) {
       safeWrite(STORAGE_KEYS.products, SEED_PRODUCTS);
     }
     const existingPosts = safeRead(STORAGE_KEYS.posts);
-    if (existingPosts === null) {
+    if (existingPosts.ok && existingPosts.value === null) {
       safeWrite(STORAGE_KEYS.posts, SEED_POSTS);
     }
     const existingCart = safeRead(STORAGE_KEYS.cart);
-    if (existingCart === null) {
+    if (existingCart.ok && existingCart.value === null) {
       safeWrite(STORAGE_KEYS.cart, []);
     }
   }
 
   function getProducts() {
     ensureSeeded();
-    const data = safeRead(STORAGE_KEYS.products, []);
-    if (data && data.__error) {
-      throw new Error(data.__error);
-    }
-    return Array.isArray(data) ? data : [];
+    const res = safeRead(STORAGE_KEYS.products);
+    if (!res.ok) throw new Error(res.error);
+    return Array.isArray(res.value) ? res.value : [];
   }
 
   function saveProduct(input) {
@@ -247,14 +258,7 @@
       throw new Error('Nama produk dan harga valid wajib diisi.');
     }
 
-    const idx = products.findIndex((p) => p.id === clean.id);
-    if (idx >= 0) {
-      products[idx] = clean;
-    } else {
-      products.unshift(clean);
-    }
-
-    const result = safeWrite(STORAGE_KEYS.products, products);
+    const result = safeWrite(STORAGE_KEYS.products, upsertById(products, clean));
     if (!result.ok) throw new Error(result.error);
     return clean;
   }
@@ -264,7 +268,6 @@
     const result = safeWrite(STORAGE_KEYS.products, products);
     if (!result.ok) throw new Error(result.error);
 
-    // Also remove from cart if present
     const cart = getCart().filter((item) => item.productId !== id);
     safeWrite(STORAGE_KEYS.cart, cart);
   }
@@ -272,11 +275,9 @@
   function getPosts(options) {
     ensureSeeded();
     const opts = options || {};
-    const data = safeRead(STORAGE_KEYS.posts, []);
-    if (data && data.__error) {
-      throw new Error(data.__error);
-    }
-    const list = Array.isArray(data) ? data : [];
+    const res = safeRead(STORAGE_KEYS.posts);
+    if (!res.ok) throw new Error(res.error);
+    const list = Array.isArray(res.value) ? res.value : [];
     return opts.onlyPublished ? list.filter((p) => p.published !== false) : list;
   }
 
@@ -297,14 +298,7 @@
       throw new Error('Judul dan ringkasan catatan wajib diisi.');
     }
 
-    const idx = posts.findIndex((p) => p.id === clean.id);
-    if (idx >= 0) {
-      posts[idx] = clean;
-    } else {
-      posts.unshift(clean);
-    }
-
-    const result = safeWrite(STORAGE_KEYS.posts, posts);
+    const result = safeWrite(STORAGE_KEYS.posts, upsertById(posts, clean));
     if (!result.ok) throw new Error(result.error);
     return clean;
   }
@@ -317,9 +311,9 @@
 
   function getCart() {
     ensureSeeded();
-    const data = safeRead(STORAGE_KEYS.cart, []);
-    if (data && data.__error) return [];
-    return Array.isArray(data) ? data : [];
+    const res = safeRead(STORAGE_KEYS.cart);
+    if (!res.ok || !Array.isArray(res.value)) return [];
+    return res.value;
   }
 
   function addToCart(productId) {
@@ -350,9 +344,9 @@
   }
 
   function getDemoSession() {
-    const data = safeRead(STORAGE_KEYS.session, null);
-    if (!data || data.__error) return null;
-    return data;
+    const res = safeRead(STORAGE_KEYS.session);
+    if (!res.ok || !res.value) return null;
+    return res.value;
   }
 
   function loginDemo(email, passcode) {
@@ -411,6 +405,8 @@
 
   global.PijarStore = {
     DEMO_ADMIN,
+    FEATURED_PRODUCT_ID,
+    HERO_SIGNATURE_PRICES,
     IMAGE_PRESETS,
     getProducts,
     saveProduct,

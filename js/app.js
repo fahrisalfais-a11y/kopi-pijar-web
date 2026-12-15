@@ -12,6 +12,7 @@
     search: '',
     products: [],
     posts: [],
+    lastFocused: null,
   };
 
   const els = {};
@@ -150,6 +151,7 @@
   }
 
   function openModal(eyebrow, title, bodyHTML) {
+    state.lastFocused = document.activeElement;
     els.modalEyebrow.textContent = eyebrow;
     els.modalTitle.textContent = title;
     els.modalBody.innerHTML = bodyHTML;
@@ -161,6 +163,10 @@
   function closeModal() {
     els.modal.hidden = true;
     document.body.style.overflow = '';
+    if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+      state.lastFocused.focus();
+      state.lastFocused = null;
+    }
   }
 
   function openProductDetail(productId) {
@@ -278,6 +284,7 @@
   }
 
   function openCartDrawer() {
+    state.lastFocused = document.activeElement;
     renderCartDrawer();
     els.cartDrawer.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -287,6 +294,27 @@
   function closeCartDrawer() {
     els.cartDrawer.hidden = true;
     document.body.style.overflow = '';
+    if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+      state.lastFocused.focus();
+      state.lastFocused = null;
+    }
+  }
+
+  function trapFocus(container, event) {
+    if (event.key !== 'Tab') return;
+    const focusable = container.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   function addProductToCart(productId) {
@@ -325,14 +353,19 @@
           el.setAttribute('aria-pressed', String(active));
         });
         if (els.mockupPrice) {
-          els.mockupPrice.textContent = temp === 'hot' ? 'Rp13.000' : 'Rp15.000';
+          const prices = global.PijarStore.HERO_SIGNATURE_PRICES;
+          const amount = temp === 'hot' ? prices.hot : prices.ice;
+          els.mockupPrice.textContent = global.PijarStore.formatRupiah(amount);
         }
       });
     });
 
     if (els.mockupQuickAdd) {
       els.mockupQuickAdd.addEventListener('click', () => {
-        const featured = state.products[0];
+        const featured =
+          state.products.find((p) => p.id === global.PijarStore.FEATURED_PRODUCT_ID) ||
+          state.products.find((p) => p.category === 'Kopi') ||
+          state.products[0];
         if (featured) addProductToCart(featured.id);
       });
     }
@@ -407,7 +440,10 @@
       if (event.key === 'Escape') {
         if (!els.modal.hidden) closeModal();
         if (!els.cartDrawer.hidden) closeCartDrawer();
+        return;
       }
+      if (!els.modal.hidden) trapFocus(els.modal, event);
+      if (!els.cartDrawer.hidden) trapFocus(els.cartDrawer, event);
     });
 
     els.cartItems.addEventListener('click', (event) => {

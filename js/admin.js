@@ -98,7 +98,9 @@
       if (global.location.hash === '#microblog') {
         switchTab('microblog');
       }
-      renderDashboard();
+      els.adminProductList.innerHTML = global.PijarUI.createSkeletonCards(3);
+      els.adminPostList.innerHTML = global.PijarUI.createSkeletonCards(2);
+      global.setTimeout(renderDashboard, 120);
     }
   }
 
@@ -107,9 +109,7 @@
     const isProducts = tabName === 'products';
 
     els.tabProducts.setAttribute('aria-selected', String(isProducts));
-    els.tabProducts.setAttribute('aria-pressed', String(isProducts));
     els.tabMicroblog.setAttribute('aria-selected', String(!isProducts));
-    els.tabMicroblog.setAttribute('aria-pressed', String(!isProducts));
 
     els.panelProducts.hidden = !isProducts;
     els.panelMicroblog.hidden = isProducts;
@@ -157,13 +157,11 @@
       return;
     }
 
-    const { escapeHTML, sanitizeImageUrl } = global.PijarUI;
+    const { escapeHTML, sanitizeImageUrl, createAvailabilityBadge } = global.PijarUI;
     els.adminProductList.innerHTML = filtered
       .map((product) => {
         const price = global.PijarStore.formatRupiah(product.price);
-        const statusBadge = product.available
-          ? '<span class="badge badge--ok">Tersedia</span>'
-          : '<span class="badge badge--danger">Habis</span>';
+        const statusBadge = createAvailabilityBadge(product.available);
 
         return `
           <article class="admin-row">
@@ -390,25 +388,33 @@
 
     els.adminProductSearch.addEventListener('input', (event) => {
       state.productSearch = event.target.value || '';
-      renderProductList(global.PijarStore.getProducts());
+      try {
+        renderProductList(global.PijarStore.getProducts());
+      } catch (err) {
+        global.PijarUI.showToast(err.message || 'Gagal memuat produk.', true);
+      }
     });
 
     els.adminProductList.addEventListener('click', (event) => {
-      const editBtn = event.target.closest('[data-edit-product]');
-      if (editBtn) {
-        startEditProduct(editBtn.getAttribute('data-edit-product'));
-        return;
-      }
+      try {
+        const editBtn = event.target.closest('[data-edit-product]');
+        if (editBtn) {
+          startEditProduct(editBtn.getAttribute('data-edit-product'));
+          return;
+        }
 
-      const deleteBtn = event.target.closest('[data-delete-product]');
-      if (deleteBtn) {
-        const id = deleteBtn.getAttribute('data-delete-product');
-        const confirmed = global.confirm('Hapus produk ini dari katalog demo?');
-        if (!confirmed) return;
-        global.PijarStore.deleteProduct(id);
-        if (els.productId.value === id) resetProductForm();
-        renderDashboard();
-        global.PijarUI.showToast('Produk dihapus.');
+        const deleteBtn = event.target.closest('[data-delete-product]');
+        if (deleteBtn) {
+          const id = deleteBtn.getAttribute('data-delete-product');
+          const confirmed = global.confirm('Hapus produk ini dari katalog demo?');
+          if (!confirmed) return;
+          global.PijarStore.deleteProduct(id);
+          if (els.productId.value === id) resetProductForm();
+          renderDashboard();
+          global.PijarUI.showToast('Produk dihapus.');
+        }
+      } catch (err) {
+        global.PijarUI.showToast(err.message || 'Gagal memproses produk.', true);
       }
     });
 
@@ -440,21 +446,25 @@
     els.postCancelBtn.addEventListener('click', resetPostForm);
 
     els.adminPostList.addEventListener('click', (event) => {
-      const editBtn = event.target.closest('[data-edit-post]');
-      if (editBtn) {
-        startEditPost(editBtn.getAttribute('data-edit-post'));
-        return;
-      }
+      try {
+        const editBtn = event.target.closest('[data-edit-post]');
+        if (editBtn) {
+          startEditPost(editBtn.getAttribute('data-edit-post'));
+          return;
+        }
 
-      const deleteBtn = event.target.closest('[data-delete-post]');
-      if (deleteBtn) {
-        const id = deleteBtn.getAttribute('data-delete-post');
-        const confirmed = global.confirm('Hapus catatan microblog ini?');
-        if (!confirmed) return;
-        global.PijarStore.deletePost(id);
-        if (els.postId.value === id) resetPostForm();
-        renderDashboard();
-        global.PijarUI.showToast('Catatan microblog dihapus.');
+        const deleteBtn = event.target.closest('[data-delete-post]');
+        if (deleteBtn) {
+          const id = deleteBtn.getAttribute('data-delete-post');
+          const confirmed = global.confirm('Hapus catatan microblog ini?');
+          if (!confirmed) return;
+          global.PijarStore.deletePost(id);
+          if (els.postId.value === id) resetPostForm();
+          renderDashboard();
+          global.PijarUI.showToast('Catatan microblog dihapus.');
+        }
+      } catch (err) {
+        global.PijarUI.showToast(err.message || 'Gagal memproses catatan.', true);
       }
     });
   }

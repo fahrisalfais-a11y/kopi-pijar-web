@@ -56,12 +56,16 @@
     `;
   }
 
+  function createAvailabilityBadge(available) {
+    return available
+      ? '<span class="badge badge--ok">Tersedia</span>'
+      : '<span class="badge badge--danger">Habis</span>';
+  }
+
   function createProductCard(product) {
     const priceText = global.PijarStore.formatRupiah(product.price);
     const imgSrc = sanitizeImageUrl(product.image);
-    const statusBadge = product.available
-      ? '<span class="badge badge--ok">Tersedia</span>'
-      : '<span class="badge badge--danger">Habis</span>';
+    const statusBadge = createAvailabilityBadge(product.available);
     const bestBadge = product.bestSeller
       ? '<span class="badge badge--gold">Favorit</span>'
       : `<span class="badge">${escapeHTML(product.category)}</span>`;
@@ -157,6 +161,7 @@
   global.PijarUI = {
     escapeHTML,
     sanitizeImageUrl,
+    createAvailabilityBadge,
     createSkeletonCards,
     createStateBox,
     createProductCard,

@@ -28,12 +28,8 @@
   --pijar-gold-hover: #ffca2c;
   --pijar-gold-soft: rgba(242, 183, 5, 0.14);
   --pijar-caramel: #d18b47;
-  --pijar-espresso: #3b1f0e;
 
   /* Semantic Status (always paired with icon + text) */
-  --status-ok: #4ade80;
-  --status-ok-bg: rgba(74, 222, 128, 0.12);
-  --status-warn: #fbbf24;
   --status-warn-bg: rgba(251, 191, 36, 0.12);
   --status-danger: #f87171;
   --status-danger-bg: rgba(248, 113, 113, 0.12);
@@ -63,6 +59,10 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -269,8 +269,8 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 44px;
-  padding: 0.7rem 1.35rem;
+  min-height: 48px;
+  padding: 0.72rem 1.4rem;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-weight: 600;
@@ -333,14 +333,14 @@ p {
 }
 
 .btn--sm {
-  min-height: 36px;
-  padding: 0.42rem 0.95rem;
-  font-size: 0.85rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.86rem;
 }
 
 .btn--icon {
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border-radius: 50%;
 }
@@ -430,8 +430,7 @@ p {
   transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
-.nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a:hover {
   color: var(--ink-primary);
   background: rgba(246, 242, 234, 0.07);
 }
@@ -461,8 +460,8 @@ p {
 
 .menu-toggle {
   display: none;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   border: 1px solid var(--border-medium);
   background: rgba(246, 242, 234, 0.04);
@@ -656,13 +655,19 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.34rem 0.72rem;
+  min-height: 36px;
+  padding: 0.36rem 0.8rem;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   background: rgba(246, 242, 234, 0.06);
   border: 1px solid var(--border-subtle);
   color: var(--ink-secondary);
+}
+
+button.chip {
+  min-height: 44px;
+  cursor: pointer;
 }
 
 .chip--active {
@@ -824,8 +829,8 @@ p {
 }
 
 .filter-btn {
-  min-height: 40px;
-  padding: 0.45rem 1.05rem;
+  min-height: 48px;
+  padding: 0.5rem 1.15rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
@@ -841,7 +846,8 @@ p {
   color: var(--ink-primary);
 }
 
-.filter-btn[aria-pressed='true'] {
+.filter-btn[aria-pressed='true'],
+.filter-btn[aria-selected='true'] {
   background: var(--pijar-gold);
   border-color: var(--pijar-gold);
   color: var(--ink-on-accent);
@@ -854,7 +860,7 @@ p {
 
 .search-input {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0.6rem 1rem 0.6rem 2.5rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-medium);
@@ -951,9 +957,9 @@ p {
 }
 
 .badge--ok {
-  background: var(--status-ok-bg);
-  border-color: rgba(74, 222, 128, 0.32);
-  color: #bbf7d0;
+  background: rgba(14, 13, 12, 0.88);
+  border-color: rgba(74, 222, 128, 0.52);
+  color: #86efac;
 }
 
 .badge--danger {
@@ -1124,8 +1130,8 @@ p {
 .blog-read-btn {
   align-self: flex-start;
   margin-top: auto;
-  padding: 0;
-  min-height: 36px;
+  padding: 0.35rem 0;
+  min-height: 44px;
   background: none;
   border: 0;
   color: var(--pijar-gold);
@@ -1378,8 +1384,8 @@ p {
 }
 
 .qty-btn {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   border: 1px solid var(--border-medium);
   background: var(--bg-elevated);
@@ -1429,8 +1435,8 @@ p {
 .select,
 .textarea {
   width: 100%;
-  min-height: 44px;
-  padding: 0.65rem 0.9rem;
+  min-height: 48px;
+  padding: 0.68rem 0.92rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-medium);
   background: var(--bg-void);
@@ -1456,10 +1462,6 @@ p {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.95rem;
-}
-
-.field--full {
-  grid-column: 1 / -1;
 }
 
 .checkbox-row {
@@ -1683,9 +1685,7 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .features-grid,
   .product-grid,
-  .testimonials-grid,
   .blog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

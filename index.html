@@ -567,6 +567,7 @@
         window.dispatchEvent(new CustomEvent('pijar:three-ready', { detail: THREE }));
       })
       .catch(() => {
+        window.__pijarThreeFailed = true;
         window.dispatchEvent(new CustomEvent('pijar:three-error'));
       });
   </script>

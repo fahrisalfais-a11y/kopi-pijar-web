@@ -31,37 +31,37 @@
     }
 
     let renderer = null;
-    let backendLabel = 'WebGL Fallback';
+    let backendLabel = 'Three.js · WebGL Fallback';
+    const rendererOpts = {
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'low-power',
+    };
 
     try {
-      if (typeof THREE.WebGPURenderer === 'function') {
-        renderer = new THREE.WebGPURenderer({
-          canvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'low-power',
-        });
-        renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 1.75));
-        renderer.setSize(global.innerWidth, global.innerHeight, false);
-        await renderer.init();
+      const RendererCtor =
+        typeof THREE.WebGPURenderer === 'function'
+          ? THREE.WebGPURenderer
+          : typeof THREE.WebGLRenderer === 'function'
+            ? THREE.WebGLRenderer
+            : null;
 
+      if (!RendererCtor) {
+        setStatus('Mode Grafis Statis');
+        return;
+      }
+
+      renderer = new RendererCtor(rendererOpts);
+      renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 1.75));
+      renderer.setSize(global.innerWidth, global.innerHeight, false);
+
+      if (typeof renderer.init === 'function') {
+        await renderer.init();
         const isWebGPU = Boolean(
           renderer.backend && renderer.backend.isWebGPUBackend
         );
         backendLabel = isWebGPU ? 'Three.js · WebGPU' : 'Three.js · WebGL2 Fallback';
-      } else if (typeof THREE.WebGLRenderer === 'function') {
-        renderer = new THREE.WebGLRenderer({
-          canvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'low-power',
-        });
-        renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 1.75));
-        renderer.setSize(global.innerWidth, global.innerHeight, false);
-        backendLabel = 'Three.js · WebGL Fallback';
-      } else {
-        setStatus('Mode Grafis Statis');
-        return;
       }
     } catch (_) {
       canvas.style.display = 'none';
@@ -265,7 +265,15 @@
     renderer.setAnimationLoop(renderFrame);
   }
 
-  if (global.THREE) {
+  function handleStaticFallback() {
+    const canvas = document.getElementById('pijar-canvas');
+    if (canvas) canvas.style.display = 'none';
+    setStatus('Mode Grafis Statis');
+  }
+
+  if (global.__pijarThreeFailed) {
+    handleStaticFallback();
+  } else if (global.THREE) {
     bootScene(global.THREE);
   } else {
     global.addEventListener(
@@ -273,14 +281,6 @@
       (event) => bootScene(event.detail || global.THREE),
       { once: true }
     );
-    global.addEventListener(
-      'pijar:three-error',
-      () => {
-        const canvas = document.getElementById('pijar-canvas');
-        if (canvas) canvas.style.display = 'none';
-        setStatus('Mode Grafis Statis');
-      },
-      { once: true }
-    );
+    global.addEventListener('pijar:three-error', handleStaticFallback, { once: true });
   }
 })(window);
