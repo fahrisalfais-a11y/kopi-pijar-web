@@ -177,10 +177,10 @@
               <div class="admin-row-text">
                 <h3>${escapeHTML(product.name)}</h3>
                 <div class="admin-row-meta">
-                  <span class="badge">${escapeHTML(product.category)}</span>
+                  <span>${escapeHTML(product.category)}</span>
                   <strong class="tabular" style="color: var(--pijar-gold);">${escapeHTML(price)}</strong>
                   ${statusBadge}
-                  ${product.bestSeller ? '<span class="badge badge--gold">Favorit</span>' : ''}
+                  ${product.bestSeller ? '<span style="color: var(--pijar-gold); font-weight: 600;">Favorit</span>' : ''}
                 </div>
               </div>
             </div>
@@ -213,15 +213,15 @@
         const dateLabel = global.PijarStore.formatDateID(post.date);
         const statusBadge =
           post.published !== false
-            ? '<span class="badge badge--ok">Tayang</span>'
-            : '<span class="badge">Draft</span>';
+            ? '<span class="status-text status-text--ok">Tayang</span>'
+            : '<span>Draft</span>';
         return `
           <article class="admin-row">
             <div class="admin-row-main">
               <div class="admin-row-text">
                 <h3>${escapeHTML(post.title)}</h3>
                 <div class="admin-row-meta">
-                  <span class="blog-tag">${escapeHTML(post.tag)}</span>
+                  <span class="blog-category">${escapeHTML(post.tag)}</span>
                   <span>${escapeHTML(dateLabel)}</span>
                   ${statusBadge}
                 </div>

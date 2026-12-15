@@ -214,7 +214,7 @@
         height="350"
       />
       <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:0.85rem;">
-        <span class="badge">${escapeHTML(product.category)}</span>
+        <span style="color: var(--ink-muted); font-size: 0.88rem; font-weight: 600;">${escapeHTML(product.category)}</span>
         <strong class="product-price tabular" style="font-size:1.35rem;">${escapeHTML(price)}</strong>
       </div>
       <p style="margin-bottom:0.65rem;">${escapeHTML(product.description)}</p>
@@ -247,7 +247,7 @@
 
     const body = `
       <div class="blog-meta" style="margin-bottom:1rem;">
-        <span class="blog-tag">${escapeHTML(post.tag)}</span>
+        <span class="blog-category">${escapeHTML(post.tag)}</span>
         <time datetime="${escapeHTML(post.date)}">${escapeHTML(dateLabel)}</time>
       </div>
       ${paragraphs}
@@ -385,9 +385,7 @@
       btn.addEventListener('click', () => {
         const temp = btn.getAttribute('data-mockup-temp');
         document.querySelectorAll('[data-mockup-temp]').forEach((el) => {
-          const active = el === btn;
-          el.classList.toggle('chip--active', active);
-          el.setAttribute('aria-pressed', String(active));
+          el.setAttribute('aria-pressed', String(el === btn));
         });
         if (els.mockupPrice) {
           const prices = global.PijarStore.HERO_SIGNATURE_PRICES;

@@ -1,5 +1,5 @@
 /**
- * Kopi Pijar: Reusable UI Component Renderers
+ * Kopi Pijar: Reusable UI Component Renderers (Unslopped, Zero Pills/Gradients)
  *
  * Pure DOM/HTML builders with strict HTML escaping so user-created admin
  * content stored in localStorage can never inject arbitrary markup.
@@ -19,7 +19,6 @@
   function sanitizeImageUrl(url) {
     const trimmed = String(url || '').trim();
     if (!trimmed) return 'assets/menu/kopi-susu-gula-aren.jpg';
-    // Allow safe relative paths or http/https URLs only
     if (/^(assets\/|https?:\/\/)/i.test(trimmed)) {
       return trimmed;
     }
@@ -34,7 +33,7 @@
           <div class="skeleton-block" style="height: 170px;"></div>
           <div class="skeleton-block" style="height: 22px; width: 72%;"></div>
           <div class="skeleton-block" style="height: 16px; width: 92%;"></div>
-          <div class="skeleton-block" style="height: 40px; width: 100%;"></div>
+          <div class="skeleton-block" style="height: 44px; width: 100%;"></div>
         </div>
       `);
     }
@@ -58,12 +57,12 @@
 
   function createAvailabilityBadge(available) {
     return available
-      ? '<span class="badge badge--ok">Tersedia</span>'
-      : '<span class="badge badge--danger">Habis</span>';
+      ? '<span class="status-text status-text--ok">Tersedia</span>'
+      : '<span class="status-text status-text--danger">Habis</span>';
   }
 
   function getStationLabel(category) {
-    return category === 'Mie' ? 'DAPUR' : 'BAR';
+    return category === 'Mie' ? 'Dapur' : 'Bar';
   }
 
   function createRailCard(product) {
@@ -87,8 +86,8 @@
         />
         <span class="rail-card-body">
           <span class="rail-station">${escapeHTML(station)} · ${escapeHTML(product.category)}</span>
-          <span class="rail-card-title" style="display:block;">${escapeHTML(product.name)}</span>
-          <span class="rail-card-price tabular" style="display:block;">${escapeHTML(priceText)}</span>
+          <span class="rail-card-title">${escapeHTML(product.name)}</span>
+          <span class="rail-card-price tabular">${escapeHTML(priceText)}</span>
         </span>
       </button>
     `;
@@ -97,11 +96,11 @@
   function createProductCard(product) {
     const priceText = global.PijarStore.formatRupiah(product.price);
     const imgSrc = sanitizeImageUrl(product.image);
-    const statusBadge = createAvailabilityBadge(product.available);
+    const statusText = createAvailabilityBadge(product.available);
     const station = getStationLabel(product.category);
-    const bestBadge = product.bestSeller
-      ? '<span class="badge badge--gold">Favorit</span>'
-      : `<span class="badge">${escapeHTML(product.category)}</span>`;
+    const categoryText = product.bestSeller
+      ? `${station} · Favorit`
+      : `${station} · ${product.category}`;
 
     return `
       <article class="product-card" data-product-id="${escapeHTML(product.id)}">
@@ -114,17 +113,16 @@
             width="480"
             height="360"
           />
-          <div class="product-badges">
-            ${bestBadge}
-            ${statusBadge}
-          </div>
-          <div class="product-media-overlay">
-            <span class="product-station-tag">${escapeHTML(station)} · ${escapeHTML(product.category)}</span>
-            <span class="product-price tabular">${escapeHTML(priceText)}</span>
-          </div>
         </div>
         <div class="product-morph-body">
-          <h3>${escapeHTML(product.name)}</h3>
+          <div class="product-topline">
+            <span>${escapeHTML(categoryText)}</span>
+            ${statusText}
+          </div>
+          <div class="product-header">
+            <h3>${escapeHTML(product.name)}</h3>
+            <span class="product-price tabular">${escapeHTML(priceText)}</span>
+          </div>
           <p class="product-desc">${escapeHTML(product.description)}</p>
           <p class="product-meta">${escapeHTML(product.variantNote)}</p>
           <div class="product-actions">
@@ -156,7 +154,7 @@
     return `
       <article class="blog-card" data-post-id="${escapeHTML(post.id)}">
         <div class="blog-meta">
-          <span class="blog-tag">${escapeHTML(post.tag)}</span>
+          <span class="blog-category">${escapeHTML(post.tag)}</span>
           <time datetime="${escapeHTML(post.date)}">${escapeHTML(dateLabel)}</time>
         </div>
         <h3>${escapeHTML(post.title)}</h3>

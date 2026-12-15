@@ -7,7 +7,7 @@
     name="description"
     content="Admin Dashboard Demo Kopi Pijar: manajemen katalog produk dan microblog berbasis localStorage tanpa database."
   />
-  <meta name="theme-color" content="#0e0d0c" />
+  <meta name="theme-color" content="#0a0a0a" />
   <title>Admin Dashboard (Demo) | Kopi Pijar</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
@@ -22,20 +22,14 @@
 <body>
   <a class="skip-link" href="#admin-main">Langsung ke konten admin</a>
 
-  <div class="ambient-backdrop" aria-hidden="true"></div>
-  <div class="ambient-grain" aria-hidden="true"></div>
-
   <div class="page-shell">
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-lockup" href="index.html">
           <span class="brand-mark">
-            <img src="assets/logo-mark.svg" alt="" width="28" height="28" />
+            <img src="assets/logo-mark.svg" alt="" width="24" height="24" />
           </span>
-          <span>
-            Kopi Pijar
-            <span class="brand-sub">Admin Demo · localStorage</span>
-          </span>
+          <span>Kopi Pijar Admin</span>
         </a>
 
         <div class="header-cta">
@@ -52,12 +46,11 @@
       <section class="admin-auth-wrap" id="auth-section" aria-labelledby="login-heading">
         <div class="admin-auth-card">
           <div>
-            <span class="eyebrow">Akses Demonstrasi</span>
-            <h1 id="login-heading" style="font-size: 1.9rem; margin-top: 0.45rem;">
+            <h1 id="login-heading" style="font-size: 1.85rem;">
               Masuk Admin Kopi Pijar
             </h1>
             <p style="margin-top: 0.45rem; font-size: 0.92rem;">
-              Kelola daftar menu dan catatan microblog langsung dari browser tanpa perlu server database.
+              Kelola daftar menu dan catatan microblog langsung dari browser tanpa server database.
             </p>
           </div>
 
@@ -114,8 +107,7 @@
       <section class="admin-workspace" id="dashboard-section" hidden aria-labelledby="dashboard-heading">
         <div class="admin-header-bar">
           <div>
-            <span class="eyebrow">Mode Demo Lokal</span>
-            <h1 id="dashboard-heading" style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-top: 0.35rem;">
+            <h1 id="dashboard-heading" style="font-size: clamp(1.65rem, 3vw, 2.2rem);">
               Dashboard Manajemen Kopi Pijar
             </h1>
             <p style="margin-top: 0.35rem; font-size: 0.92rem;">
@@ -132,7 +124,7 @@
 
         <div class="security-banner" style="margin-bottom: 1.5rem;" role="note">
           <strong>Batasan Mode Demo:</strong> Sesi admin dan penyimpanan data berada di sisi klien (<code>localStorage</code>).
-          Untuk penggunaan produksi nyata, sambungkan ke backend API terautentikasi dan database server.
+          Untuk produksi nyata, sambungkan ke backend API terautentikasi dan database server.
         </div>
 
         <!-- Summary Metrics -->
@@ -183,7 +175,7 @@
         <div id="panel-products" role="tabpanel" aria-labelledby="tab-products">
           <div class="admin-panel-grid">
             <div class="surface-card">
-              <h2 id="product-form-title" style="font-size: 1.35rem; margin-bottom: 1rem;">
+              <h2 id="product-form-title" style="font-size: 1.3rem; margin-bottom: 1rem;">
                 Tambah Produk Baru
               </h2>
               <form id="product-form" style="display:flex; flex-direction:column; gap:0.9rem;">
@@ -270,7 +262,7 @@
         <div id="panel-microblog" role="tabpanel" aria-labelledby="tab-microblog" hidden>
           <div class="admin-panel-grid">
             <div class="surface-card">
-              <h2 id="post-form-title" style="font-size: 1.35rem; margin-bottom: 1rem;">
+              <h2 id="post-form-title" style="font-size: 1.3rem; margin-bottom: 1rem;">
                 Tulis Catatan Baru
               </h2>
               <form id="post-form" style="display:flex; flex-direction:column; gap:0.9rem;">
@@ -283,7 +275,7 @@
 
                 <div class="form-grid">
                   <div class="field">
-                    <label for="post-tag">Label / Topik</label>
+                    <label for="post-tag">Topik</label>
                     <select id="post-tag" class="select">
                       <option value="Outlet">Outlet</option>
                       <option value="Menu">Menu</option>
@@ -299,7 +291,7 @@
 
                 <div class="field">
                   <label for="post-excerpt">Ringkasan (Tampil di Kartu)</label>
-                  <textarea id="post-excerpt" class="textarea" style="min-height: 76px;" placeholder="Ringkasan singkat 1–2 kalimat." required></textarea>
+                  <textarea id="post-excerpt" class="textarea" style="min-height: 76px;" placeholder="Ringkasan singkat 1-2 kalimat." required></textarea>
                 </div>
 
                 <div class="field">
