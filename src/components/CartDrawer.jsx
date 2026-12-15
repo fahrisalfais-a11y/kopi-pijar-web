@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { formatRupiah, sanitizeImageUrl } from '../lib/store';
+import { TABLE_AREAS, getTableArea } from '../lib/tables';
 import {
   SpringAnimator,
   computeVelocity,
@@ -8,33 +9,6 @@ import {
   project,
   rubberband,
 } from '../lib/physics';
-
-const TABLE_AREAS = [
-  {
-    id: 'dalam',
-    label: 'Dalam',
-    range: '1-7',
-    areaLabel: 'Dalam',
-    note: 'Dekat bar espresso',
-    tables: [1, 2, 3, 4, 5, 6, 7],
-  },
-  {
-    id: 'luar',
-    label: 'Luar',
-    range: '8-9',
-    areaLabel: 'Luar',
-    note: 'Teras depan outlet',
-    tables: [8, 9],
-  },
-  {
-    id: 'seberang',
-    label: 'Seberang',
-    range: '10-13',
-    areaLabel: 'Seberang',
-    note: 'Area terbuka seberang jalan',
-    tables: [10, 11, 12, 13],
-  },
-];
 
 /**
  * Apple Fluid Cart Drawer:
@@ -47,15 +21,27 @@ export default function CartDrawer({
   open,
   cart,
   products,
+  selectedTable: controlledTable,
+  onSelectTable,
   onClose,
   onUpdateQty,
   onClear,
   onSubmitOrder,
 }) {
   const [orderMode, setOrderMode] = useState('dine-in');
-  const [selectedTable, setSelectedTable] = useState(9);
-  const [activeAreaId, setActiveAreaId] = useState('luar');
+  const [localTable, setLocalTable] = useState(controlledTable ?? 9);
+  const selectedTable = controlledTable ?? localTable;
+  const [activeAreaId, setActiveAreaId] = useState(() => getTableArea(selectedTable).id);
   const [rendered, setRendered] = useState(false);
+
+  const handleChooseTable = (tableNum) => {
+    setLocalTable(tableNum);
+    onSelectTable?.(tableNum);
+  };
+
+  useEffect(() => {
+    setActiveAreaId(getTableArea(selectedTable).id);
+  }, [selectedTable]);
 
   const panelRef = useRef(null);
   const backdropRef = useRef(null);
@@ -222,8 +208,7 @@ export default function CartDrawer({
     .filter((row) => Boolean(row.product));
 
   const total = rows.reduce((sum, row) => sum + row.product.price * row.entry.qty, 0);
-  const selectedArea =
-    TABLE_AREAS.find((area) => area.tables.includes(selectedTable)) || TABLE_AREAS[1];
+  const selectedArea = getTableArea(selectedTable);
   const currentArea =
     TABLE_AREAS.find((area) => area.id === activeAreaId) || TABLE_AREAS[0];
   const tableDisplayLabel = `Meja ${selectedTable} (${selectedArea.areaLabel})`;
@@ -486,7 +471,7 @@ export default function CartDrawer({
                       aria-label={`Meja ${num} (${currentArea.areaLabel})`}
                       onClick={() => {
                         haptic(6);
-                        setSelectedTable(num);
+                        handleChooseTable(num);
                       }}
                       className={[
                         'inline-flex min-h-11 items-center justify-center rounded-[6px] border px-2 text-[0.82rem] whitespace-nowrap tabular-nums transition-colors duration-150 active:scale-[0.97]',

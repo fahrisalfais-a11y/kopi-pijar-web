@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import TableMap3D from './three/TableMap3D';
 
 const AREA_CARDS = [
   {
@@ -27,7 +28,7 @@ const AREA_CARDS = [
   },
 ];
 
-export default function AboutStack() {
+export default function AboutStack({ selectedTable = 9, onSelectTable, onOpenCart }) {
   const cardRefs = useRef([]);
 
   useEffect(() => {
@@ -120,6 +121,14 @@ export default function AboutStack() {
             </article>
           ))}
         </div>
+      </div>
+
+      <div className="mx-auto mt-14 w-[min(1140px,calc(100%-2rem))]">
+        <TableMap3D
+          selectedTable={selectedTable}
+          onSelectTable={onSelectTable}
+          onOpenCart={onOpenCart}
+        />
       </div>
     </section>
   );

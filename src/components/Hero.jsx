@@ -1,13 +1,18 @@
 import { useRef, useState } from 'react';
 import { HERO_SIGNATURE_PRICES, formatRupiah } from '../lib/store';
 import { haptic } from '../lib/physics';
+import { getTableArea } from '../lib/tables';
+import HeroSteamCanvas from './three/HeroSteamCanvas';
+import HeroCup3D from './three/HeroCup3D';
 
-export default function Hero({ onQuickAddFeatured }) {
+export default function Hero({ selectedTable = 9, onQuickAddFeatured }) {
   const [temp, setTemp] = useState('ice');
+  const [previewMode, setPreviewMode] = useState('photo');
   const [isSwitching, setIsSwitching] = useState(false);
   const [loupe, setLoupe] = useState({ active: false, x: 0, y: 0, bgW: 0, bgH: 0, bgX: 0, bgY: 0 });
   const wrapRef = useRef(null);
   const imgSrc = 'assets/menu/kopi-susu-gula-aren.jpg';
+  const activeArea = getTableArea(selectedTable);
 
   function handleSelectTemp(nextTemp) {
     if (nextTemp === temp) return;
@@ -44,9 +49,10 @@ export default function Hero({ onQuickAddFeatured }) {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="py-12 sm:py-16 lg:py-22"
+      className="relative overflow-hidden py-12 sm:py-16 lg:py-22"
     >
-      <div className="mx-auto grid w-[min(1140px,calc(100%-2rem))] grid-cols-1 items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-16">
+      <HeroSteamCanvas paused={previewMode === '3d'} />
+      <div className="relative z-10 mx-auto grid w-[min(1140px,calc(100%-2rem))] grid-cols-1 items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-16">
         <div className="flex flex-col gap-5">
           <h1
             id="hero-heading"
@@ -94,45 +100,96 @@ export default function Hero({ onQuickAddFeatured }) {
         {/* Interactive Signature Product Mockup (Right) */}
         <div aria-label="Pratinjau produk unggulan Kopi Pijar">
           <div className="group rounded-[12px] bg-card p-5 transition-colors duration-200 hover:bg-card-hover">
-            <div className="mb-3.5 flex items-center justify-between gap-3 text-[0.84rem] text-ink-secondary">
-              <span className="font-semibold text-pijar">Meja 9 · Area Luar</span>
-              <span>Bar Kopi Pijar</span>
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-[0.84rem] text-ink-secondary">
+              <span className="font-semibold text-pijar tabular-nums">
+                Meja {selectedTable} · Area {activeArea.areaLabel}
+              </span>
+              <div
+                role="tablist"
+                aria-label="Mode pratinjau produk"
+                className="inline-flex items-center gap-1 rounded-[7px] border border-line bg-void p-1"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={previewMode === 'photo'}
+                  onClick={() => {
+                    haptic(5);
+                    setPreviewMode('photo');
+                  }}
+                  className={[
+                    'min-h-11 rounded-[5px] px-3 text-xs transition-colors active:scale-[0.97]',
+                    previewMode === 'photo'
+                      ? 'bg-pijar font-bold text-ink-dark'
+                      : 'font-semibold text-ink-secondary hover:text-ink-primary',
+                  ].join(' ')}
+                >
+                  Foto
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={previewMode === '3d'}
+                  onClick={() => {
+                    haptic(5);
+                    setLoupe((prev) => ({ ...prev, active: false }));
+                    setPreviewMode('3d');
+                  }}
+                  className={[
+                    'min-h-11 rounded-[5px] px-3 text-xs transition-colors active:scale-[0.97]',
+                    previewMode === '3d'
+                      ? 'bg-pijar font-bold text-ink-dark'
+                      : 'font-semibold text-ink-secondary hover:text-ink-primary',
+                  ].join(' ')}
+                >
+                  3D
+                </button>
+              </div>
             </div>
 
-            <div
-              ref={wrapRef}
-              onPointerEnter={(event) => {
-                if (event.pointerType !== 'touch') updateLoupe(event);
-              }}
-              onPointerMove={(event) => {
-                if (loupe.active) updateLoupe(event);
-              }}
-              onPointerLeave={() => setLoupe((prev) => ({ ...prev, active: false }))}
-              className="relative mb-4 aspect-[4/3] overflow-hidden rounded-[10px] bg-void cursor-zoom-in"
-            >
-              <img
-                src={imgSrc}
-                alt="Segelas Kopi Susu Gula Aren Kopi Pijar"
-                width="640"
-                height="480"
-                fetchPriority="high"
-                className="hover-zoom-img h-full w-full object-cover"
-              />
+            {previewMode === 'photo' ? (
               <div
-                aria-hidden="true"
-                className={[
-                  'pointer-events-none absolute z-10 h-[136px] w-[136px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-pijar bg-no-repeat shadow-[0_12px_30px_rgba(0,0,0,0.55)] transition-[opacity,transform] duration-150',
-                  loupe.active ? 'opacity-100 scale-100' : 'opacity-0 scale-90',
-                ].join(' ')}
-                style={{
-                  left: `${loupe.x}px`,
-                  top: `${loupe.y}px`,
-                  backgroundImage: `url("${imgSrc}")`,
-                  backgroundSize: `${loupe.bgW}px ${loupe.bgH}px`,
-                  backgroundPosition: `${loupe.bgX}px ${loupe.bgY}px`,
+                ref={wrapRef}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== 'touch') updateLoupe(event);
                 }}
-              />
-            </div>
+                onPointerMove={(event) => {
+                  if (loupe.active) updateLoupe(event);
+                }}
+                onPointerLeave={() => setLoupe((prev) => ({ ...prev, active: false }))}
+                className="relative mb-4 aspect-[4/3] overflow-hidden rounded-[10px] bg-void cursor-zoom-in"
+              >
+                <img
+                  src={imgSrc}
+                  alt="Segelas Kopi Susu Gula Aren Kopi Pijar"
+                  width="640"
+                  height="480"
+                  fetchPriority="high"
+                  className="hover-zoom-img h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className={[
+                    'pointer-events-none absolute z-10 h-[136px] w-[136px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-pijar bg-no-repeat shadow-[0_12px_30px_rgba(0,0,0,0.55)] transition-[opacity,transform] duration-150',
+                    loupe.active ? 'opacity-100 scale-100' : 'opacity-0 scale-90',
+                  ].join(' ')}
+                  style={{
+                    left: `${loupe.x}px`,
+                    top: `${loupe.y}px`,
+                    backgroundImage: `url("${imgSrc}")`,
+                    backgroundSize: `${loupe.bgW}px ${loupe.bgH}px`,
+                    backgroundPosition: `${loupe.bgX}px ${loupe.bgY}px`,
+                  }}
+                />
+              </div>
+            ) : (
+              <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-[10px] bg-void">
+                <HeroCup3D
+                  temp={temp}
+                  onFallbackPhoto={() => setPreviewMode('photo')}
+                />
+              </div>
+            )}
 
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>

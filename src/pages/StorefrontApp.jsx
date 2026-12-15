@@ -23,11 +23,13 @@ import {
   updateCartQty,
 } from '../lib/store';
 import { haptic } from '../lib/physics';
+import { formatTableDestination } from '../lib/tables';
 
 export default function StorefrontApp() {
   const [products, setProducts] = useState([]);
   const [posts, setPosts] = useState([]);
   const [cart, setCart] = useState([]);
+  const [selectedTable, setSelectedTable] = useState(9);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [modal, setModal] = useState(null);
@@ -128,6 +130,15 @@ export default function StorefrontApp() {
     pushToast('Data katalog demo dipulihkan.');
   }, [loadData, pushToast]);
 
+  const handleSelectTableFromMap = useCallback(
+    (tableNum) => {
+      setSelectedTable(tableNum);
+      haptic(6);
+      pushToast(`${formatTableDestination(tableNum)} dipilih untuk pesanan.`);
+    },
+    [pushToast]
+  );
+
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const anyOverlayOpen = Boolean(modal) || cartOpen || mobileSheetOpen;
 
@@ -149,14 +160,18 @@ export default function StorefrontApp() {
       {/* Dim-to-focus background recession when a modal or sheet is active */}
       <div className={['page-recede', anyOverlayOpen ? 'page-recede--active' : ''].join(' ')}>
         <main id="main-content">
-          <Hero onQuickAddFeatured={handleQuickAddFeatured} />
+          <Hero selectedTable={selectedTable} onQuickAddFeatured={handleQuickAddFeatured} />
 
           <MenuRail
             products={products}
             onSelectProduct={(product) => setModal({ type: 'product', item: product })}
           />
 
-          <AboutStack />
+          <AboutStack
+            selectedTable={selectedTable}
+            onSelectTable={handleSelectTableFromMap}
+            onOpenCart={() => setCartOpen(true)}
+          />
 
           <Features />
 
@@ -195,6 +210,8 @@ export default function StorefrontApp() {
         open={cartOpen}
         cart={cart}
         products={products}
+        selectedTable={selectedTable}
+        onSelectTable={setSelectedTable}
         onClose={() => setCartOpen(false)}
         onUpdateQty={handleUpdateQty}
         onClear={handleClearCart}
