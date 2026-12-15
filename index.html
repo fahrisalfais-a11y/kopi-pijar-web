@@ -115,7 +115,7 @@
                 <span>Bar &amp; Dapur Kopi Pijar</span>
               </div>
 
-              <div class="mockup-photo-wrap">
+              <div class="mockup-photo-wrap" id="mockup-photo-wrap">
                 <img
                   src="assets/menu/kopi-susu-gula-aren.jpg"
                   alt="Segelas Kopi Susu Gula Aren Kopi Pijar"
@@ -123,7 +123,9 @@
                   height="480"
                   fetchpriority="high"
                 />
-                <span class="mockup-badge-float">Signature Malam · Bar Pijar</span>
+                <div class="loupe-lens" id="mockup-loupe" aria-hidden="true"></div>
+                <span class="loupe-hint" aria-hidden="true">Arahkan untuk perbesar</span>
+                <span class="mockup-badge-float">BAR · Signature Malam</span>
               </div>
 
               <div class="mockup-details">
@@ -169,45 +171,61 @@
         </div>
       </section>
 
-      <!-- About Us -->
-      <section class="section section--bordered" id="tentang" aria-labelledby="about-heading">
+      <!-- Interactive Signature Menu Rail (21st.dev Conveyor Belt / Rail) -->
+      <section class="menu-rail-section" aria-labelledby="rail-heading">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="eyebrow">Tentang Kopi Pijar</span>
-            <h2 id="about-heading">Satu outlet akrab untuk malam yang panjang.</h2>
-            <p>
-              Kopi Pijar adalah kedai malam dengan 13 meja untuk nongkrong santai tanpa berisik.
-              Kami menjaga rasa tetap konsisten agar kamu bisa fokus pada obrolan, bukan antrean kasir.
-            </p>
+          <div class="rail-header">
+            <div>
+              <span class="eyebrow">Rel Menu Malam</span>
+              <h2 id="rail-heading" style="font-size: clamp(1.25rem, 2.2vw, 1.55rem); margin-top: 0.25rem;">
+                Geser atau klik item untuk lihat detail cepat.
+              </h2>
+            </div>
+            <div class="rail-controls">
+              <button type="button" class="btn btn--secondary btn--sm" id="rail-prev" aria-label="Geser rel menu ke kiri">
+                &larr;
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm" id="rail-toggle" aria-pressed="false">
+                Jeda Rel
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm" id="rail-next" aria-label="Geser rel menu ke kanan">
+                &rarr;
+              </button>
+            </div>
           </div>
+        </div>
+        <div class="rail-viewport" id="menu-rail-viewport" tabindex="0" aria-label="Rel horizontal menu Kopi Pijar">
+          <div class="rail-track" id="menu-rail-track"></div>
+        </div>
+      </section>
 
-          <div class="about-grid">
-            <div class="surface-card about-story reveal">
-              <div>
-                <h3>Dari meja dalam hingga seberang jalan</h3>
-                <p style="margin-top: 0.7rem;">
-                  Mulai pukul 20.00, 13 meja kami terisi oleh mahasiswa, pekerja malam, dan kawan lama.
-                  Setiap meja terhubung langsung ke bar dan dapur agar pesanan selalu tercatat akurat.
-                </p>
-              </div>
+      <!-- About Us: Scroll Stacking Cards Deck (21st.dev Scroll Stacking Cards) -->
+      <section class="section" id="tentang" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="stack-layout">
+            <div class="stack-narrative reveal">
+              <span class="eyebrow">Tentang Kopi Pijar</span>
+              <h2 id="about-heading">Satu outlet akrab untuk malam yang panjang.</h2>
+              <p>
+                Kopi Pijar adalah kedai malam dengan 13 meja untuk nongkrong santai tanpa berisik.
+                Kami menjaga rasa tetap konsisten agar kamu bisa fokus pada obrolan, bukan antrean kasir.
+              </p>
 
-              <div class="seating-grid" aria-label="Pembagian 13 meja outlet">
+              <div class="seating-grid" aria-label="Ringkasan pembagian 13 meja">
                 <div class="seating-tile">
                   <strong class="tabular">7</strong>
-                  <span>Meja Dalam · Dekat Bar</span>
+                  <span>Meja Dalam</span>
                 </div>
                 <div class="seating-tile">
                   <strong class="tabular">2</strong>
-                  <span>Meja Luar · Teras Hangat</span>
+                  <span>Meja Luar</span>
                 </div>
                 <div class="seating-tile">
                   <strong class="tabular">4</strong>
-                  <span>Seberang Jalan · Santai</span>
+                  <span>Seberang Jalan</span>
                 </div>
               </div>
-            </div>
 
-            <div class="about-highlights reveal">
               <div class="highlight-row">
                 <span class="icon-badge" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -215,35 +233,45 @@
                   </svg>
                 </span>
                 <div>
-                  <h3>Dua Stasiun: Bar &amp; Dapur</h3>
-                  <p>Minuman diracik di bar espresso, sementara mie pedas dimasak segar langsung dari dapur.</p>
-                </div>
-              </div>
-
-              <div class="highlight-row">
-                <span class="icon-badge" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" stroke-linecap="round" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>Cepat &amp; Tanpa Ribet</h3>
-                  <p>Pilih menu kurang dari satu menit dengan tampilan kontras tinggi yang nyaman di cahaya malam.</p>
-                </div>
-              </div>
-
-              <div class="highlight-row">
-                <span class="icon-badge" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7l3-7z" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <div>
                   <h3>Harga Tetap Setiap Hari</h3>
                   <p>Kopi Pijar tidak memakai promo atau voucher, jadi harga di katalog adalah harga final di kasir.</p>
                 </div>
               </div>
+            </div>
+
+            <div class="stack-deck" id="stack-deck" aria-label="Tiga area duduk Kopi Pijar">
+              <article class="stack-card" data-stack-card>
+                <div class="stack-card-meta">
+                  <span class="stack-count tabular">07</span>
+                  <span class="stack-tag">Area 01 · Meja 1-7</span>
+                </div>
+                <h3>Meja Dalam, Dekat Bar Espresso</h3>
+                <p style="margin-top: 0.65rem;">
+                  Tujuh meja utama di ruang dalam dengan pencahayaan hangat. Cocok untuk mengerjakan tugas malam, membaca, atau menikmati espresso dan cappuccino panas langsung dari bar.
+                </p>
+              </article>
+
+              <article class="stack-card" data-stack-card>
+                <div class="stack-card-meta">
+                  <span class="stack-count tabular">02</span>
+                  <span class="stack-tag">Area 02 · Meja 8-9</span>
+                </div>
+                <h3>Teras Luar, Angin Malam Santai</h3>
+                <p style="margin-top: 0.65rem;">
+                  Dua meja teras favorit untuk singgah cepat maupun obrolan berdua. Pesanan kopi dingin dan mie dapur diantar hangat tanpa perlu menunggu di depan kasir.
+                </p>
+              </article>
+
+              <article class="stack-card" data-stack-card>
+                <div class="stack-card-meta">
+                  <span class="stack-count tabular">04</span>
+                  <span class="stack-tag">Area 03 · Meja 10-13</span>
+                </div>
+                <h3>Seberang Jalan, Paling Ramai Mulai 20.00</h3>
+                <p style="margin-top: 0.65rem;">
+                  Empat meja terbuka di seberang jalan untuk rombongan teman malam. Cukup pilih menu dari ponsel dan pesanan langsung tercatat rapi di bar serta dapur kami.
+                </p>
+              </article>
             </div>
           </div>
         </div>

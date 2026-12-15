@@ -62,10 +62,43 @@
       : '<span class="badge badge--danger">Habis</span>';
   }
 
+  function getStationLabel(category) {
+    return category === 'Mie' ? 'DAPUR' : 'BAR';
+  }
+
+  function createRailCard(product) {
+    const priceText = global.PijarStore.formatRupiah(product.price);
+    const imgSrc = sanitizeImageUrl(product.image);
+    const station = getStationLabel(product.category);
+    return `
+      <button
+        type="button"
+        class="rail-card"
+        data-action="detail-product"
+        data-id="${escapeHTML(product.id)}"
+      >
+        <img
+          src="${escapeHTML(imgSrc)}"
+          alt="${escapeHTML(product.name)}"
+          width="68"
+          height="68"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="rail-card-body">
+          <span class="rail-station">${escapeHTML(station)} · ${escapeHTML(product.category)}</span>
+          <span class="rail-card-title" style="display:block;">${escapeHTML(product.name)}</span>
+          <span class="rail-card-price tabular" style="display:block;">${escapeHTML(priceText)}</span>
+        </span>
+      </button>
+    `;
+  }
+
   function createProductCard(product) {
     const priceText = global.PijarStore.formatRupiah(product.price);
     const imgSrc = sanitizeImageUrl(product.image);
     const statusBadge = createAvailabilityBadge(product.available);
+    const station = getStationLabel(product.category);
     const bestBadge = product.bestSeller
       ? '<span class="badge badge--gold">Favorit</span>'
       : `<span class="badge">${escapeHTML(product.category)}</span>`;
@@ -85,12 +118,13 @@
             ${bestBadge}
             ${statusBadge}
           </div>
-        </div>
-        <div class="product-body">
-          <div class="product-header">
-            <h3>${escapeHTML(product.name)}</h3>
+          <div class="product-media-overlay">
+            <span class="product-station-tag">${escapeHTML(station)} · ${escapeHTML(product.category)}</span>
             <span class="product-price tabular">${escapeHTML(priceText)}</span>
           </div>
+        </div>
+        <div class="product-morph-body">
+          <h3>${escapeHTML(product.name)}</h3>
           <p class="product-desc">${escapeHTML(product.description)}</p>
           <p class="product-meta">${escapeHTML(product.variantNote)}</p>
           <div class="product-actions">
@@ -198,6 +232,7 @@
     createAvailabilityBadge,
     createSkeletonCards,
     createStateBox,
+    createRailCard,
     createProductCard,
     createBlogCard,
     showToast,
