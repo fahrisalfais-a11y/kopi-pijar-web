@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { HERO_SIGNATURE_PRICES, formatRupiah } from '../lib/store';
+import { haptic } from '../lib/physics';
 
 export default function Hero({ onQuickAddFeatured }) {
   const [temp, setTemp] = useState('ice');
@@ -10,6 +11,7 @@ export default function Hero({ onQuickAddFeatured }) {
 
   function handleSelectTemp(nextTemp) {
     if (nextTemp === temp) return;
+    haptic(6);
     setIsSwitching(true);
     window.setTimeout(() => {
       setTemp(nextTemp);
