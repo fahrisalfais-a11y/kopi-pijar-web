@@ -9,20 +9,31 @@ import {
   rubberband,
 } from '../lib/physics';
 
-const TABLES = [
-  'Meja 1 (Dalam)',
-  'Meja 2 (Dalam)',
-  'Meja 3 (Dalam)',
-  'Meja 4 (Dalam)',
-  'Meja 5 (Dalam)',
-  'Meja 6 (Dalam)',
-  'Meja 7 (Dalam)',
-  'Meja 8 (Luar)',
-  'Meja 9 (Luar)',
-  'Meja 10 (Seberang)',
-  'Meja 11 (Seberang)',
-  'Meja 12 (Seberang)',
-  'Meja 13 (Seberang)',
+const TABLE_AREAS = [
+  {
+    id: 'dalam',
+    label: 'Dalam',
+    range: '1-7',
+    areaLabel: 'Dalam',
+    note: 'Dekat bar espresso',
+    tables: [1, 2, 3, 4, 5, 6, 7],
+  },
+  {
+    id: 'luar',
+    label: 'Luar',
+    range: '8-9',
+    areaLabel: 'Luar',
+    note: 'Teras depan outlet',
+    tables: [8, 9],
+  },
+  {
+    id: 'seberang',
+    label: 'Seberang',
+    range: '10-13',
+    areaLabel: 'Seberang',
+    note: 'Area terbuka seberang jalan',
+    tables: [10, 11, 12, 13],
+  },
 ];
 
 /**
@@ -42,7 +53,8 @@ export default function CartDrawer({
   onSubmitOrder,
 }) {
   const [orderMode, setOrderMode] = useState('dine-in');
-  const [tableNumber, setTableNumber] = useState('Meja 9 (Luar)');
+  const [selectedTable, setSelectedTable] = useState(9);
+  const [activeAreaId, setActiveAreaId] = useState('luar');
   const [rendered, setRendered] = useState(false);
 
   const panelRef = useRef(null);
@@ -210,6 +222,11 @@ export default function CartDrawer({
     .filter((row) => Boolean(row.product));
 
   const total = rows.reduce((sum, row) => sum + row.product.price * row.entry.qty, 0);
+  const selectedArea =
+    TABLE_AREAS.find((area) => area.tables.includes(selectedTable)) || TABLE_AREAS[1];
+  const currentArea =
+    TABLE_AREAS.find((area) => area.id === activeAreaId) || TABLE_AREAS[0];
+  const tableDisplayLabel = `Meja ${selectedTable} (${selectedArea.areaLabel})`;
 
   return (
     <div
@@ -230,7 +247,7 @@ export default function CartDrawer({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative z-10 flex h-screen w-[min(440px,100vw)] touch-pan-y flex-col border-l border-line bg-elevated p-6"
+        className="relative z-10 flex h-[100dvh] w-[min(440px,100vw)] touch-pan-y flex-col border-l border-line bg-elevated p-5 sm:p-6"
       >
         <div className="mb-3 flex items-start justify-between gap-4">
           <div>
@@ -255,7 +272,7 @@ export default function CartDrawer({
           <span className="hidden sm:inline text-ink-muted">Geser kanan untuk tutup</span>
         </div>
 
-        <div className="flex flex-1 flex-col gap-3 overflow-y-auto py-1">
+        <div className="flex min-h-[116px] flex-1 flex-col gap-3 overflow-y-auto py-1">
           {rows.length === 0 ? (
             <div className="flex flex-col items-center gap-2 rounded-[10px] bg-card px-5 py-9 text-center">
               <h3 className="text-base font-bold">Keranjang masih kosong</h3>
@@ -314,46 +331,181 @@ export default function CartDrawer({
           )}
         </div>
 
-        <div className="mt-4 flex flex-col gap-3.5 pt-3">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="order-mode" className="text-[0.84rem] font-semibold text-ink-secondary">
-                Tipe Pesanan
-              </label>
-              <select
-                id="order-mode"
-                value={orderMode}
-                onChange={(event) => {
+        <div className="mt-3 flex flex-col gap-3 border-t border-line pt-3">
+          <div className="flex flex-col gap-2">
+            <span id="order-mode-label" className="text-[0.82rem] font-semibold text-ink-secondary">
+              Tipe Pesanan
+            </span>
+            <div
+              role="radiogroup"
+              aria-labelledby="order-mode-label"
+              className="grid grid-cols-2 gap-1.5 rounded-[8px] border border-line bg-void p-1"
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={orderMode === 'dine-in'}
+                onClick={() => {
                   haptic(5);
-                  setOrderMode(event.target.value);
+                  setOrderMode('dine-in');
                 }}
-                className="min-h-12 w-full rounded-[6px] border border-line bg-void px-3 text-sm text-ink-primary focus:border-pijar focus:outline-none"
+                className={[
+                  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] px-3 text-[0.84rem] transition-colors duration-150 active:scale-[0.98]',
+                  orderMode === 'dine-in'
+                    ? 'bg-pijar font-bold text-ink-dark'
+                    : 'font-semibold text-ink-secondary hover:text-ink-primary',
+                ].join(' ')}
               >
-                <option value="dine-in">Dine-In (Meja)</option>
-                <option value="pickup">Pickup di Kasir</option>
-              </select>
-            </div>
-
-            {orderMode === 'dine-in' && (
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="table-number" className="text-[0.84rem] font-semibold text-ink-secondary">
-                  Nomor Meja (1-13)
-                </label>
-                <select
-                  id="table-number"
-                  value={tableNumber}
-                  onChange={(event) => setTableNumber(event.target.value)}
-                  className="min-h-12 w-full rounded-[6px] border border-line bg-void px-3 text-sm text-ink-primary focus:border-pijar focus:outline-none"
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  {TABLES.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
+                  <path d="M3 10h18" />
+                  <path d="M5 10v10" />
+                  <path d="M19 10v10" />
+                  <path d="M8 6h8" />
+                </svg>
+                <span>Dine-In (Meja)</span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                aria-checked={orderMode === 'pickup'}
+                onClick={() => {
+                  haptic(5);
+                  setOrderMode('pickup');
+                }}
+                className={[
+                  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] px-3 text-[0.84rem] transition-colors duration-150 active:scale-[0.98]',
+                  orderMode === 'pickup'
+                    ? 'bg-pijar font-bold text-ink-dark'
+                    : 'font-semibold text-ink-secondary hover:text-ink-primary',
+                ].join(' ')}
+              >
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M6 8h12l1 12H5L6 8Z" />
+                  <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                </svg>
+                <span>Pickup Kasir</span>
+              </button>
+            </div>
           </div>
+
+          {orderMode === 'dine-in' ? (
+            <div className="rounded-[10px] border border-line bg-card p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[0.8rem] font-semibold text-ink-secondary">
+                  Pilih Nomor Meja
+                </span>
+                <span
+                  data-testid="selected-table-readout"
+                  className="text-[0.82rem] font-bold text-pijar tabular-nums"
+                >
+                  Meja {selectedTable} · {selectedArea.areaLabel}
+                </span>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Area meja Kopi Pijar"
+                className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-[6px] bg-void p-1"
+              >
+                {TABLE_AREAS.map((area) => {
+                  const isActiveTab = activeAreaId === area.id;
+                  const hasSelected = area.tables.includes(selectedTable);
+                  return (
+                    <button
+                      key={area.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActiveTab}
+                      onClick={() => {
+                        haptic(5);
+                        setActiveAreaId(area.id);
+                      }}
+                      className={[
+                        'flex min-h-11 flex-col items-center justify-center rounded-[5px] border px-2 py-1 text-center transition-colors duration-150 active:scale-[0.98]',
+                        isActiveTab
+                          ? 'border-line-hover bg-card-hover text-ink-primary'
+                          : 'border-transparent text-ink-muted hover:text-ink-primary',
+                      ].join(' ')}
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-[0.78rem] font-semibold leading-tight">
+                        <span>{area.label}</span>
+                        {hasSelected && (
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-pijar"
+                          />
+                        )}
+                      </span>
+                      <span className="text-[0.7rem] text-ink-muted tabular-nums leading-tight">
+                        {area.range}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mt-2 text-[0.75rem] text-ink-muted">{currentArea.note}</p>
+
+              <div
+                role="radiogroup"
+                aria-label={`Nomor meja area ${currentArea.label}`}
+                className={[
+                  'mt-2 grid gap-1.5',
+                  currentArea.tables.length === 2 ? 'grid-cols-2' : 'grid-cols-4',
+                ].join(' ')}
+              >
+                {currentArea.tables.map((num) => {
+                  const isSelected = selectedTable === num;
+                  return (
+                    <button
+                      key={num}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      aria-label={`Meja ${num} (${currentArea.areaLabel})`}
+                      onClick={() => {
+                        haptic(6);
+                        setSelectedTable(num);
+                      }}
+                      className={[
+                        'inline-flex min-h-11 items-center justify-center rounded-[6px] border px-2 text-[0.82rem] whitespace-nowrap tabular-nums transition-colors duration-150 active:scale-[0.97]',
+                        isSelected
+                          ? 'border-pijar bg-pijar font-bold text-ink-dark'
+                          : 'border-line bg-void font-semibold text-ink-primary hover:border-pijar/70 hover:text-pijar',
+                      ].join(' ')}
+                    >
+                      Meja {num}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-[10px] border border-line bg-card px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-secondary">
+              Pesanan disiapkan langsung di bar kasir Kopi Pijar. Ambil di meja kasir saat nama dipanggil.
+            </div>
+          )}
 
           <div className="flex items-center justify-between font-display text-xl font-extrabold">
             <span>Total Estimasi</span>
@@ -378,7 +530,7 @@ export default function CartDrawer({
               onClick={() => {
                 haptic([10, 30, 12]);
                 onSubmitOrder(
-                  orderMode === 'dine-in' ? tableNumber : 'Pickup di Kasir',
+                  orderMode === 'dine-in' ? tableDisplayLabel : 'Pickup di Kasir',
                   formatRupiah(total)
                 );
               }}

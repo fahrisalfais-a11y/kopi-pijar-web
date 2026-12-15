@@ -2,8 +2,12 @@ import { formatDateID } from '../lib/store';
 
 export default function MicroblogSection({ posts, loading, error, onReadPost, onRecoverDemo }) {
   return (
-    <section id="catatan" aria-labelledby="blog-heading" className="py-18 sm:py-24">
-      <div className="mx-auto w-[min(1140px,calc(100%-2rem))]">
+    <section id="catatan" aria-labelledby="blog-heading" className="relative overflow-hidden py-18 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="bg-halftone-muted pointer-events-none absolute right-0 top-0 h-44 w-64 sm:w-80 opacity-90"
+      />
+      <div className="relative z-10 mx-auto w-[min(1140px,calc(100%-2rem))]">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="blog-heading" className="text-[clamp(1.75rem,3.2vw,2.55rem)] font-bold">

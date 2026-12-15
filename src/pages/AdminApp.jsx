@@ -280,7 +280,7 @@ export default function AdminApp() {
   const publishedCount = posts.filter((p) => p.published !== false).length;
 
   return (
-    <div className="min-h-screen bg-void text-ink-primary">
+    <div className="min-h-screen bg-void bg-square-dots text-ink-primary">
       <a
         href="#admin-main"
         className="fixed -top-24 left-4 z-50 rounded-[6px] bg-pijar px-4 py-3 font-bold text-ink-dark focus:top-4"
@@ -326,7 +326,7 @@ export default function AdminApp() {
             aria-labelledby="login-heading"
             className="grid min-h-[calc(100vh-74px)] place-items-center py-12"
           >
-            <div className="flex w-full max-w-[460px] flex-col gap-5 rounded-[12px] bg-card p-7 sm:p-9">
+            <div className="flex w-full max-w-[460px] flex-col gap-5 rounded-[12px] border border-line/80 bg-card p-7 sm:p-9">
               <div>
                 <h1 id="login-heading" className="text-[1.85rem] font-bold">
                   Masuk Admin Kopi Pijar
@@ -445,19 +445,19 @@ export default function AdminApp() {
             </div>
 
             <div className="mb-7 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Ringkasan data demo">
-              <div className="rounded-[10px] bg-card p-5">
+              <div className="rounded-[10px] border border-line/80 bg-card p-5">
                 <span className="mb-1 block text-[0.82rem] text-ink-muted">Total Produk</span>
                 <strong className="font-display text-3xl font-bold tabular-nums">{products.length}</strong>
               </div>
-              <div className="rounded-[10px] bg-card p-5">
+              <div className="rounded-[10px] border border-line/80 bg-card p-5">
                 <span className="mb-1 block text-[0.82rem] text-ink-muted">Menu Tersedia</span>
                 <strong className="font-display text-3xl font-bold tabular-nums">{availableCount}</strong>
               </div>
-              <div className="rounded-[10px] bg-card p-5">
+              <div className="rounded-[10px] border border-line/80 bg-card p-5">
                 <span className="mb-1 block text-[0.82rem] text-ink-muted">Total Catatan Microblog</span>
                 <strong className="font-display text-3xl font-bold tabular-nums">{posts.length}</strong>
               </div>
-              <div className="rounded-[10px] bg-card p-5">
+              <div className="rounded-[10px] border border-line/80 bg-card p-5">
                 <span className="mb-1 block text-[0.82rem] text-ink-muted">Catatan Tayang</span>
                 <strong className="font-display text-3xl font-bold tabular-nums">{publishedCount}</strong>
               </div>
@@ -506,7 +506,7 @@ export default function AdminApp() {
 
             {activeTab === 'products' ? (
               <div id="panel-products" role="tabpanel" aria-labelledby="tab-products" className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[380px_1fr]">
-                <div className="rounded-[12px] bg-card p-6">
+                <div className="rounded-[12px] border border-line/80 bg-card p-6">
                   <h2 className="mb-4 text-xl font-bold">
                     {productForm.id ? `Edit Produk: ${productForm.name}` : 'Tambah Produk Baru'}
                   </h2>
@@ -759,7 +759,7 @@ export default function AdminApp() {
                       filteredProducts.map((product) => (
                         <article
                           key={product.id}
-                          className="flex flex-col justify-between gap-3.5 rounded-[10px] bg-card p-4 sm:flex-row sm:items-center"
+                          className="flex flex-col justify-between gap-3.5 rounded-[10px] border border-line/80 bg-card p-4 sm:flex-row sm:items-center"
                         >
                           <div className="flex min-w-0 flex-1 items-center gap-3.5">
                             <img
@@ -823,7 +823,7 @@ export default function AdminApp() {
               </div>
             ) : (
               <div id="panel-microblog" role="tabpanel" aria-labelledby="tab-microblog" className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[380px_1fr]">
-                <div className="rounded-[12px] bg-card p-6">
+                <div className="rounded-[12px] border border-line/80 bg-card p-6">
                   <h2 className="mb-4 text-xl font-bold">
                     {postForm.id ? 'Edit Catatan Microblog' : 'Tulis Catatan Baru'}
                   </h2>
@@ -998,7 +998,7 @@ export default function AdminApp() {
                       posts.map((post) => (
                         <article
                           key={post.id}
-                          className="flex flex-col justify-between gap-3.5 rounded-[10px] bg-card p-4 sm:flex-row sm:items-center"
+                          className="flex flex-col justify-between gap-3.5 rounded-[10px] border border-line/80 bg-card p-4 sm:flex-row sm:items-center"
                         >
                           <div className="min-w-0 flex-1">
                             <h3 className="truncate text-base font-bold">{post.title}</h3>

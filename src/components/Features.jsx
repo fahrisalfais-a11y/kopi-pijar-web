@@ -18,7 +18,7 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section id="keunggulan" aria-labelledby="features-heading" className="bg-elevated py-18 sm:py-24">
+    <section id="keunggulan" aria-labelledby="features-heading" className="bg-elevated bg-speckled-graphite py-18 sm:py-24">
       <div className="mx-auto w-[min(1140px,calc(100%-2rem))]">
         <div className="mb-10 max-w-[58ch]">
           <h2 id="features-heading" className="text-[clamp(1.75rem,3.2vw,2.55rem)] font-bold">
@@ -31,12 +31,18 @@ export default function Features() {
             <article
               key={item.title}
               className={[
-                'hover-lift flex flex-col gap-3 rounded-[12px] p-7',
+                'hover-lift relative overflow-hidden flex flex-col gap-3 rounded-[12px] p-7',
                 item.lead ? 'bg-card-accent' : 'bg-card',
               ].join(' ')}
             >
-              <h3 className="text-xl font-bold text-ink-primary">{item.title}</h3>
-              <p className="text-[0.94rem] leading-relaxed text-ink-secondary">{item.body}</p>
+              {item.lead && (
+                <div
+                  aria-hidden="true"
+                  className="bg-halftone-pijar pointer-events-none absolute inset-y-0 right-0 w-32"
+                />
+              )}
+              <h3 className="relative z-10 text-xl font-bold text-ink-primary">{item.title}</h3>
+              <p className="relative z-10 text-[0.94rem] leading-relaxed text-ink-secondary">{item.body}</p>
             </article>
           ))}
         </div>
