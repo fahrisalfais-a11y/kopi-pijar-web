@@ -25,9 +25,9 @@ export default function MicroblogSection({ posts, loading, error, onReadPost, on
           {loading &&
             Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="flex flex-col gap-3 rounded-[12px] bg-card p-6" aria-hidden="true">
-                <div className="h-4 w-1/3 animate-pulse rounded-[6px] bg-[#242424]" />
-                <div className="h-6 w-5/6 animate-pulse rounded-[6px] bg-[#242424]" />
-                <div className="h-14 w-full animate-pulse rounded-[6px] bg-[#242424]" />
+                <div className="h-4 w-1/3 animate-pulse rounded-[6px] bg-card-hover" />
+                <div className="h-6 w-5/6 animate-pulse rounded-[6px] bg-card-hover" />
+                <div className="h-14 w-full animate-pulse rounded-[6px] bg-card-hover" />
               </div>
             ))}
 

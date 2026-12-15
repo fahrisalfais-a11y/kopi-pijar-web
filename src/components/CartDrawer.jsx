@@ -221,7 +221,7 @@ export default function CartDrawer({
       <div
         ref={backdropRef}
         onClick={onClose}
-        className="fixed inset-0 bg-black/78"
+        className="fixed inset-0 bg-void/85"
       />
 
       <div

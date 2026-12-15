@@ -32,12 +32,10 @@ export default function Features() {
               key={item.title}
               className={[
                 'hover-lift flex flex-col gap-3 rounded-[12px] p-7',
-                item.lead ? 'bg-card-warm' : 'bg-card',
+                item.lead ? 'bg-card-accent' : 'bg-card',
               ].join(' ')}
             >
-              <h3 className={['text-xl font-bold', item.lead ? 'text-pijar' : 'text-ink-primary'].join(' ')}>
-                {item.title}
-              </h3>
+              <h3 className="text-xl font-bold text-ink-primary">{item.title}</h3>
               <p className="text-[0.94rem] leading-relaxed text-ink-secondary">{item.body}</p>
             </article>
           ))}

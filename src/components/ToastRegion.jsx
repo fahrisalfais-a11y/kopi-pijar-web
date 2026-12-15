@@ -105,7 +105,7 @@ function ToastItem({ toast, onDismiss }) {
         }
       }}
       className={[
-        'pointer-events-auto flex min-w-[260px] max-w-[380px] touch-pan-y items-center justify-between gap-3 rounded-[6px] border bg-[#222222] px-4 py-3 text-sm font-medium text-ink-primary shadow-[0_14px_32px_rgba(0,0,0,0.5)] cursor-grab active:cursor-grabbing',
+        'pointer-events-auto flex min-w-[260px] max-w-[380px] touch-pan-y items-center justify-between gap-3 rounded-[6px] border bg-card-hover px-4 py-3 text-sm font-medium text-ink-primary shadow-[0_14px_32px_rgba(0,0,0,0.5)] cursor-grab active:cursor-grabbing',
         toast.isError ? 'border-danger' : 'border-pijar',
       ].join(' ')}
     >

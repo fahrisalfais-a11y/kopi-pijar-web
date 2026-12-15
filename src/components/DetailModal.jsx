@@ -108,7 +108,7 @@ export default function DetailModal({ modal, onClose, onAddToCart }) {
       <div
         ref={backdropRef}
         onClick={onClose}
-        className="fixed inset-0 bg-black/80"
+        className="fixed inset-0 bg-void/85"
       />
       <div
         ref={panelRef}

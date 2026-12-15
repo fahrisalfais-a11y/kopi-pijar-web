@@ -374,7 +374,7 @@ export default function Header({ cartCount, onOpenCart, onSheetChange }) {
           <div
             ref={backdropRef}
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 bg-black/75"
+            className="fixed inset-0 bg-void/85"
           />
           <div
             ref={sheetRef}
