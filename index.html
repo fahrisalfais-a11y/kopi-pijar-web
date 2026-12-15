@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Kopi Pijar — kopi susu gula aren, non-coffee, dan mie hangat dari 13 meja untuk teman nongkrong malam. Pesan cepat tanpa antre."
+  />
+  <meta name="theme-color" content="#0e0d0c" />
+  <title>Kopi Pijar — Kopi Malam, Hangat Tanpa Ribet</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+  <!-- Lightweight scroll-responsive Three.js (WebGPU + WebGL fallback) layer -->
+  <canvas id="pijar-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- 1. Header: Logo left, 3 nav links, 1 primary CTA -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-lockup" href="#top" aria-label="Beranda Kopi Pijar">
+          <span class="brand-mark">
+            <img src="assets/logo-mark.svg" alt="" width="28" height="28" />
+          </span>
+          <span>
+            Kopi Pijar
+            <span class="brand-sub">13 Meja · Sejak Senja</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links" id="primary-nav">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#catatan">Catatan</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-cta">
+          <button
+            type="button"
+            class="btn btn--primary"
+            id="header-cart-btn"
+            aria-label="Buka keranjang pesanan"
+          >
+            <span>Pesan Sekarang</span>
+            <span class="cta-count tabular" id="header-cart-count" hidden>0</span>
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu-toggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 2. Hero: Headline (<5s), 2-sentence subheadline, Primary CTA, Product mockup right -->
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Outlet Malam · 13 Meja</span>
+            <h1 class="hero-title" id="hero-heading">
+              Kopi hangat dan mie pedas, <span class="accent-word">pesan langsung</span> dari meja.
+            </h1>
+            <p class="hero-sub">
+              Nikmati racikan kopi susu gula aren, non-coffee segar, dan mie dapur Pijar tanpa harus meninggalkan obrolanmu.
+              Pilih menu dari ponsel dan pesananmu langsung masuk rapi ke antrean barista kami.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#menu">Lihat Menu &amp; Pesan</a>
+              <a class="btn btn--secondary" href="#tentang">Kenali Kopi Pijar</a>
+            </div>
+            <div class="hero-meta" aria-label="Ringkasan outlet">
+              <div class="hero-stat">
+                <strong class="tabular">Rp10rb – 18rb</strong>
+                <span>Harga jujur tiap hari</span>
+              </div>
+              <div class="hero-stat">
+                <strong class="tabular">13 Meja</strong>
+                <span>Dalam, luar, &amp; seberang jalan</span>
+              </div>
+              <div class="hero-stat">
+                <strong class="tabular">17.00 – 01.00</strong>
+                <span>Paling ramai mulai 20.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Product Mockup on the right -->
+          <div class="hero-mockup" aria-label="Pratinjau produk unggulan Kopi Pijar">
+            <div class="mockup-stage">
+              <div class="mockup-topbar">
+                <span class="live-pill">Meja 09 · Area Luar</span>
+                <span>Antrean Bar: ~4 menit</span>
+              </div>
+
+              <div class="mockup-photo-wrap">
+                <img
+                  src="assets/menu/kopi-susu-gula-aren.jpg"
+                  alt="Segelas Kopi Susu Gula Aren Kopi Pijar"
+                  width="640"
+                  height="480"
+                  fetchpriority="high"
+                />
+                <span class="mockup-badge-float">Signature Malam · Bar Pijar</span>
+              </div>
+
+              <div class="mockup-details">
+                <div>
+                  <h3>Kopi Susu Gula Aren</h3>
+                  <p class="product-meta">Espresso house blend, susu segar, gula aren asli.</p>
+                </div>
+                <span class="mockup-price tabular" id="mockup-price">Rp15.000</span>
+              </div>
+
+              <div class="mockup-chips" role="group" aria-label="Pilih suhu pratinjau">
+                <button
+                  type="button"
+                  class="chip chip--active"
+                  data-mockup-temp="ice"
+                  aria-pressed="true"
+                >
+                  Es · Rp15.000
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-mockup-temp="hot"
+                  aria-pressed="false"
+                >
+                  Panas · Rp13.000
+                </button>
+                <span class="chip">Gula Normal</span>
+              </div>
+
+              <div class="mockup-order-bar">
+                <span>Tanpa promo rumit. Harga sama di meja &amp; kasir.</span>
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  id="mockup-quick-add"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section class="section section--bordered" id="tentang" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Tentang Kopi Pijar</span>
+            <h2 id="about-heading">Satu outlet akrab untuk malam yang panjang.</h2>
+            <p>
+              Kopi Pijar hadir sebagai tempat singgah yang hangat, santai, dan tidak berisik.
+              Kami menjaga rasa tetap konsisten agar kamu bisa fokus pada obrolan, bukan antrean kasir.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="surface-card about-story reveal">
+              <div>
+                <h3>Dari meja dalam hingga seberang jalan</h3>
+                <p style="margin-top: 0.7rem;">
+                  Mulai pukul 20.00, 13 meja kami terisi oleh mahasiswa, pekerja malam, dan kawan lama.
+                  Setiap meja terhubung langsung ke bar dan dapur agar pesanan selalu tercatat akurat.
+                </p>
+              </div>
+
+              <div class="seating-grid" aria-label="Pembagian 13 meja outlet">
+                <div class="seating-tile">
+                  <strong class="tabular">7</strong>
+                  <span>Meja Dalam · Dekat Bar</span>
+                </div>
+                <div class="seating-tile">
+                  <strong class="tabular">2</strong>
+                  <span>Meja Luar · Teras Hangat</span>
+                </div>
+                <div class="seating-tile">
+                  <strong class="tabular">4</strong>
+                  <span>Seberang Jalan · Santai</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-highlights reveal">
+              <div class="highlight-row">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3v18M5 8h14M7 16h10" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Dua Stasiun: Bar &amp; Dapur</h3>
+                  <p>Minuman diracik di bar espresso, sementara mie pedas dimasak segar langsung dari dapur.</p>
+                </div>
+              </div>
+
+              <div class="highlight-row">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Cepat &amp; Tanpa Ribet</h3>
+                  <p>Pilih menu kurang dari satu menit dengan tampilan kontras tinggi yang nyaman di cahaya malam.</p>
+                </div>
+              </div>
+
+              <div class="highlight-row">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7l3-7z" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Harga Jujur Tanpa Gimmick</h3>
+                  <p>Kami tidak memasang banner diskon berlebihan—semua menu punya harga bersahabat sejak awal.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Features: Strict Three-Column Grid -->
+      <section class="section section--bordered" id="keunggulan" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Kenapa Kopi Pijar</span>
+            <h2 id="features-heading">Dirancang untuk ritme nongkrong malam.</h2>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card reveal">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <path d="M14 14h3v3h-3zM19 19h2v2h-2zM19 14h2v2h-2zM14 19h2v2h-2z" />
+                </svg>
+              </span>
+              <h3>Pesan Tanpa Antre Kasir</h3>
+              <p>
+                Duduk di teras luar atau seberang jalan? Pilih kopi dan mie langsung dari ponsel, lalu tunggu diantar hangat ke mejamu.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <path d="M6 1v3M10 1v3M14 1v3" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Racikan Segar Tiap Gelas</h3>
+              <p>
+                Espresso ditarik sesuai pesanan, gula aren dituang pas, dan menu non-coffee diracik seimbang tanpa rasa terlalu manis.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12a9 9 0 1 1-9-9" />
+                  <path d="M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Katalog &amp; Stok Selalu Terkini</h3>
+              <p>
+                Perubahan menu dari Dashboard Admin langsung terbarui di halaman ini sehingga kamu tahu menu mana yang siap diseduh.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Showcase -->
+      <section class="section section--bordered" id="menu" aria-labelledby="menu-heading">
+        <div class="container">
+          <div class="section-head section-head--split reveal">
+            <div>
+              <span class="eyebrow">Katalog Produk</span>
+              <h2 id="menu-heading">Menu Kopi, Non-Coffee, &amp; Mie.</h2>
+              <p style="margin-top: 0.5rem;">
+                Tersimpan lokal di browser agar selaras langsung dengan manajemen produk di Admin Dashboard.
+              </p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="open-cart-inline">
+              Lihat Keranjang (<span class="tabular" id="inline-cart-count">0</span>)
+            </button>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="filter-pills" id="category-filters" role="group" aria-label="Filter kategori menu">
+              <button type="button" class="filter-btn" data-category="Semua" aria-pressed="true">Semua</button>
+              <button type="button" class="filter-btn" data-category="Kopi" aria-pressed="false">Kopi</button>
+              <button type="button" class="filter-btn" data-category="Non-Coffee" aria-pressed="false">Non-Coffee</button>
+              <button type="button" class="filter-btn" data-category="Mie" aria-pressed="false">Mie</button>
+            </div>
+
+            <div class="search-wrap">
+              <label class="sr-only" for="menu-search">Cari menu Kopi Pijar</label>
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="menu-search"
+                class="search-input"
+                placeholder="Cari menu (mis. Klepon, Matcha)..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="product-grid" id="product-grid" aria-live="polite">
+            <!-- Populated by js/app.js with loading, empty, error, and product states -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Social Proof: 3 realistic sample testimonials clearly marked as demonstration content -->
+      <section class="section section--bordered" id="testimoni" aria-labelledby="social-heading">
+        <div class="container">
+          <div class="section-head section-head--split reveal">
+            <div>
+              <span class="eyebrow">Cerita Pelanggan</span>
+              <h2 id="social-heading">Kesan dari meja-meja Kopi Pijar.</h2>
+            </div>
+            <div class="demo-notice" role="note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4M12 16h.01" stroke-linecap="round" />
+              </svg>
+              <span>Konten demonstrasi — contoh testimoni ilustratif, bukan ulasan terverifikasi.</span>
+            </div>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card reveal">
+              <p class="testimonial-quote">
+                “Biasanya duduk di meja seberang jalan bareng teman kampus. Enaknya sekarang bisa langsung cek menu dan pesan Es Kopi Klepon tanpa bolak-balik ke kasir.”
+              </p>
+              <div class="testimonial-author">
+                <div>
+                  <div class="author-name">Raka Pratama</div>
+                  <div class="author-role">Mahasiswa Teknik Informatika · Sampel Demo</div>
+                </div>
+                <span class="badge">Contoh</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card reveal">
+              <p class="testimonial-quote">
+                “Suka banget karena pilihan non-coffee kayak Matcha Oreo nggak kemanisan. Malam-malam ngerjain revisi sambil pesan Mie Ayam Geprek level 2 itu pas banget.”
+              </p>
+              <div class="testimonial-author">
+                <div>
+                  <div class="author-name">Nadia Kusuma</div>
+                  <div class="author-role">Desainer Grafis Lepas · Sampel Demo</div>
+                </div>
+                <span class="badge">Contoh</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card reveal">
+              <p class="testimonial-quote">
+                “Tampilannya enak dibaca malam hari dan harganya transparan dari awal. Americano panasnya konsisten, pas buat mampir sebentar sebelum pulang kerja.”
+              </p>
+              <div class="testimonial-author">
+                <div>
+                  <div class="author-name">Dimas Nugroho</div>
+                  <div class="author-role">Teknisi Jaringan · Sampel Demo</div>
+                </div>
+                <span class="badge">Contoh</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Microblog / Latest Updates -->
+      <section class="section section--bordered" id="catatan" aria-labelledby="blog-heading">
+        <div class="container">
+          <div class="section-head section-head--split reveal">
+            <div>
+              <span class="eyebrow">Microblog · Kabar Terbaru</span>
+              <h2 id="blog-heading">Catatan dari bar dan dapur.</h2>
+              <p style="margin-top: 0.5rem;">
+                Pembaruan singkat soal racikan baru, jam operasional, dan cerita dari 13 meja Kopi Pijar.
+              </p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="admin.html#microblog">Kelola di Admin Demo &rarr;</a>
+          </div>
+
+          <div class="blog-grid" id="blog-grid" aria-live="polite">
+            <!-- Populated by js/app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Footer: Simple navigation links, contact info, copyright -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand-lockup" href="#top">
+              <span class="brand-mark">
+                <img src="assets/logo-mark.svg" alt="" width="28" height="28" />
+              </span>
+              <span>Kopi Pijar</span>
+            </a>
+            <p>
+              Kedai kopi malam dengan 13 meja yang hangat, santai, dan akrab.
+              Racikan kopi susu, non-coffee, dan mie hangat tanpa ribet.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Navigasi</h3>
+            <ul class="footer-list">
+              <li><a href="#tentang">Tentang Kami</a></li>
+              <li><a href="#menu">Katalog Menu</a></li>
+              <li><a href="#catatan">Catatan Terbaru</a></li>
+              <li><a href="admin.html">Admin Dashboard (Demo)</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Kontak Outlet</h3>
+            <ul class="footer-list">
+              <li>Jl. Pijar Malam No. 13 (Area Kampus)</li>
+              <li>Buka Setiap Hari · 17.00 – 01.00 WIB</li>
+              <li><a href="mailto:halo@kopipijar.id">halo@kopipijar.id</a></li>
+              <li>WhatsApp Outlet: +62 812-0000-1313 (Demo)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="copyright-year">2026</span> Kopi Pijar. Seluruh hak cipta dilindungi. Website demo B2C tanpa backend.</p>
+          <span class="renderer-pill" id="renderer-status" title="Status akselerasi grafis Three.js">
+            <span class="renderer-dot" aria-hidden="true"></span>
+            <span id="renderer-status-text">Memuat grafis...</span>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Product Detail / Microblog Reader Modal -->
+  <div class="overlay" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modal-eyebrow">Detail</span>
+          <h2 id="modal-title" style="margin-top: 0.35rem; font-size: 1.65rem;">Judul</h2>
+        </div>
+        <button type="button" class="btn btn--secondary btn--icon" id="modal-close" aria-label="Tutup dialog">
+          &times;
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Demo Cart Slide-Over Drawer -->
+  <div class="overlay overlay--drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Pesanan Demo</span>
+          <h2 id="cart-title" style="margin-top: 0.25rem; font-size: 1.5rem;">Keranjang Kamu</h2>
+        </div>
+        <button type="button" class="btn btn--secondary btn--icon" id="cart-close" aria-label="Tutup keranjang">
+          &times;
+        </button>
+      </div>
+
+      <div class="demo-notice" style="margin-bottom: 0.85rem;">
+        <span>Mode demo lokal — tanpa pembayaran nyata atau koneksi server.</span>
+      </div>
+
+      <div class="cart-list" id="cart-items"></div>
+
+      <div class="cart-footer" id="cart-footer">
+        <div class="form-grid">
+          <div class="field">
+            <label for="order-mode">Tipe Pesanan</label>
+            <select id="order-mode" class="select">
+              <option value="dine-in">Dine-In (Meja)</option>
+              <option value="pickup">Pickup di Kasir</option>
+            </select>
+          </div>
+          <div class="field" id="table-field">
+            <label for="table-number">Nomor Meja (1–13)</label>
+            <select id="table-number" class="select">
+              <option value="Meja 1 (Dalam)">Meja 1 · Dalam</option>
+              <option value="Meja 2 (Dalam)">Meja 2 · Dalam</option>
+              <option value="Meja 3 (Dalam)">Meja 3 · Dalam</option>
+              <option value="Meja 4 (Dalam)">Meja 4 · Dalam</option>
+              <option value="Meja 5 (Dalam)">Meja 5 · Dalam</option>
+              <option value="Meja 6 (Dalam)">Meja 6 · Dalam</option>
+              <option value="Meja 7 (Dalam)">Meja 7 · Dalam</option>
+              <option value="Meja 8 (Luar)">Meja 8 · Luar</option>
+              <option value="Meja 9 (Luar)" selected>Meja 9 · Luar</option>
+              <option value="Meja 10 (Seberang)">Meja 10 · Seberang</option>
+              <option value="Meja 11 (Seberang)">Meja 11 · Seberang</option>
+              <option value="Meja 12 (Seberang)">Meja 12 · Seberang</option>
+              <option value="Meja 13 (Seberang)">Meja 13 · Seberang</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total Estimasi</span>
+          <span class="tabular" style="color: var(--pijar-gold);" id="cart-total">Rp0</span>
+        </div>
+
+        <div style="display: flex; gap: 0.6rem;">
+          <button type="button" class="btn btn--secondary" id="cart-clear-btn">Kosongkan</button>
+          <button type="button" class="btn btn--primary" id="cart-submit-btn" style="flex: 1;">
+            Kirim Ringkasan Demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Three.js CDN script tag (WebGPU renderer with built-in WebGL2 fallback) -->
+  <script type="module">
+    import('https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.webgpu.min.js')
+      .then((THREE) => {
+        window.THREE = THREE;
+        window.dispatchEvent(new CustomEvent('pijar:three-ready', { detail: THREE }));
+      })
+      .catch(() => {
+        window.dispatchEvent(new CustomEvent('pijar:three-error'));
+      });
+  </script>
+
+  <script defer src="js/store.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

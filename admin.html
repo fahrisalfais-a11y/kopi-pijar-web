@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Admin Dashboard Demo Kopi Pijar — manajemen katalog produk dan microblog berbasis localStorage tanpa database."
+  />
+  <meta name="theme-color" content="#0e0d0c" />
+  <title>Admin Dashboard (Demo) — Kopi Pijar</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#admin-main">Langsung ke konten admin</a>
+
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-lockup" href="index.html">
+          <span class="brand-mark">
+            <img src="assets/logo-mark.svg" alt="" width="28" height="28" />
+          </span>
+          <span>
+            Kopi Pijar
+            <span class="brand-sub">Admin Demo · localStorage</span>
+          </span>
+        </a>
+
+        <div class="header-cta">
+          <a class="btn btn--secondary btn--sm" href="index.html">&larr; Lihat Website</a>
+          <button type="button" class="btn btn--ghost btn--sm" id="logout-btn" hidden>
+            Keluar Demo
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="admin-main" class="container">
+      <!-- Login View -->
+      <section class="admin-auth-wrap" id="auth-section" aria-labelledby="login-heading">
+        <div class="admin-auth-card">
+          <div>
+            <span class="eyebrow">Akses Demonstrasi</span>
+            <h1 id="login-heading" style="font-size: 1.9rem; margin-top: 0.45rem;">
+              Masuk Admin Kopi Pijar
+            </h1>
+            <p style="margin-top: 0.45rem; font-size: 0.92rem;">
+              Kelola daftar menu dan catatan microblog langsung dari browser tanpa perlu server database.
+            </p>
+          </div>
+
+          <div class="security-banner" role="note">
+            <strong>Peringatan Keamanan: Login Khusus Demonstrasi</strong>
+            Autentikasi ini berjalan sepenuhnya di browser menggunakan <code>localStorage</code>.
+            Bukan autentikasi aman untuk produksi dan tidak melindungi data sensitif secara nyata.
+          </div>
+
+          <form id="login-form" novalidate style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="field">
+              <label for="login-email">Email Admin Demo</label>
+              <input
+                type="email"
+                id="login-email"
+                class="input"
+                placeholder="admin@kopipijar.id"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="login-passcode">Kode Akses Demo</label>
+              <input
+                type="password"
+                id="login-passcode"
+                class="input"
+                placeholder="Masukkan kode akses demo"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <p id="login-error" role="alert" style="color: var(--status-danger); font-size: 0.88rem;" hidden></p>
+
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn--primary" style="flex:1;">
+                Masuk Dashboard Demo
+              </button>
+              <button type="button" class="btn btn--secondary" id="fill-demo-btn">
+                Isi Akun Demo
+              </button>
+            </div>
+          </form>
+
+          <p style="font-size: 0.82rem; color: var(--ink-muted);">
+            Kredensial demo: <code>admin@kopipijar.id</code> / <code>pijar2026</code>
+          </p>
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard Workspace -->
+      <section class="admin-workspace" id="dashboard-section" hidden aria-labelledby="dashboard-heading">
+        <div class="admin-header-bar">
+          <div>
+            <span class="eyebrow">Mode Demo Lokal</span>
+            <h1 id="dashboard-heading" style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-top: 0.35rem;">
+              Dashboard Manajemen Kopi Pijar
+            </h1>
+            <p style="margin-top: 0.35rem; font-size: 0.92rem;">
+              Semua perubahan disimpan di <code>localStorage</code> browser ini dan langsung tampil di halaman utama.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn--secondary btn--sm" id="reset-demo-btn">
+              Reset Data Awal
+            </button>
+            <a class="btn btn--primary btn--sm" href="index.html#menu">Buka Katalog Publik</a>
+          </div>
+        </div>
+
+        <div class="security-banner" style="margin-bottom: 1.5rem;" role="note">
+          <strong>Batasan Mode Demo:</strong> Sesi admin dan penyimpanan data berada di sisi klien (<code>localStorage</code>).
+          Untuk penggunaan produksi nyata, sambungkan ke backend API terautentikasi dan database server.
+        </div>
+
+        <!-- Summary Metrics -->
+        <div class="admin-stats" aria-label="Ringkasan data demo">
+          <div class="stat-card">
+            <span>Total Produk</span>
+            <strong class="tabular" id="stat-products">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Menu Tersedia</span>
+            <strong class="tabular" id="stat-available">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Total Catatan Microblog</span>
+            <strong class="tabular" id="stat-posts">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Catatan Tayang</span>
+            <strong class="tabular" id="stat-published">0</strong>
+          </div>
+        </div>
+
+        <!-- Module Switch Tabs -->
+        <div class="admin-tabs" role="tablist" aria-label="Modul manajemen">
+          <button
+            type="button"
+            class="filter-btn"
+            role="tab"
+            id="tab-products"
+            aria-selected="true"
+            aria-pressed="true"
+            aria-controls="panel-products"
+          >
+            Manajemen Produk (CRUD)
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            role="tab"
+            id="tab-microblog"
+            aria-selected="false"
+            aria-pressed="false"
+            aria-controls="panel-microblog"
+          >
+            Manajemen Microblog (CRUD)
+          </button>
+        </div>
+
+        <!-- Panel 1: Product CRUD -->
+        <div id="panel-products" role="tabpanel" aria-labelledby="tab-products">
+          <div class="admin-panel-grid">
+            <div class="surface-card">
+              <h2 id="product-form-title" style="font-size: 1.35rem; margin-bottom: 1rem;">
+                Tambah Produk Baru
+              </h2>
+              <form id="product-form" style="display:flex; flex-direction:column; gap:0.9rem;">
+                <input type="hidden" id="product-id" />
+
+                <div class="field">
+                  <label for="product-name">Nama Produk</label>
+                  <input type="text" id="product-name" class="input" placeholder="Mis. Es Kopi Pandan" required />
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="product-category">Kategori</label>
+                    <select id="product-category" class="select">
+                      <option value="Kopi">Kopi</option>
+                      <option value="Non-Coffee">Non-Coffee</option>
+                      <option value="Mie">Mie</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="product-price">Harga (Rp)</label>
+                    <input type="number" id="product-price" class="input tabular" min="1000" step="500" placeholder="15000" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="product-variant">Info Varian / Penyajian</label>
+                  <input type="text" id="product-variant" class="input" placeholder="Mis. Es Rp15.000 · Panas Rp13.000" />
+                </div>
+
+                <div class="field">
+                  <label for="product-image-preset">Pilih Foto Lokal (Opsional)</label>
+                  <select id="product-image-preset" class="select"></select>
+                </div>
+
+                <div class="field">
+                  <label for="product-image">Path / URL Gambar</label>
+                  <input type="text" id="product-image" class="input" placeholder="assets/menu/kopi-susu-gula-aren.jpg" />
+                </div>
+
+                <div class="field">
+                  <label for="product-description">Deskripsi Singkat</label>
+                  <textarea id="product-description" class="textarea" placeholder="Jelaskan rasa dan karakter menu maksimal 2 kalimat." required></textarea>
+                </div>
+
+                <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="product-available" checked />
+                    <span>Tersedia</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="product-bestseller" />
+                    <span>Tandai Favorit</span>
+                  </label>
+                </div>
+
+                <p id="product-form-error" role="alert" style="color: var(--status-danger); font-size: 0.85rem;" hidden></p>
+
+                <div style="display:flex; gap:0.6rem; margin-top:0.25rem;">
+                  <button type="submit" class="btn btn--primary" id="product-submit-btn" style="flex:1;">
+                    Simpan Produk
+                  </button>
+                  <button type="button" class="btn btn--secondary" id="product-cancel-btn" hidden>
+                    Batal Edit
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div>
+              <div class="catalog-toolbar" style="margin-bottom: 1rem;">
+                <h2 style="font-size: 1.3rem;">Daftar Produk</h2>
+                <div class="search-wrap">
+                  <label class="sr-only" for="admin-product-search">Cari produk di admin</label>
+                  <input type="search" id="admin-product-search" class="search-input" placeholder="Cari produk..." style="padding-left: 1rem;" />
+                </div>
+              </div>
+              <div class="admin-list" id="admin-product-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Microblog CRUD -->
+        <div id="panel-microblog" role="tabpanel" aria-labelledby="tab-microblog" hidden>
+          <div class="admin-panel-grid">
+            <div class="surface-card">
+              <h2 id="post-form-title" style="font-size: 1.35rem; margin-bottom: 1rem;">
+                Tulis Catatan Baru
+              </h2>
+              <form id="post-form" style="display:flex; flex-direction:column; gap:0.9rem;">
+                <input type="hidden" id="post-id" />
+
+                <div class="field">
+                  <label for="post-title">Judul Catatan</label>
+                  <input type="text" id="post-title" class="input" placeholder="Mis. Jam Buka Akhir Pekan Kopi Pijar" required />
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="post-tag">Label / Topik</label>
+                    <select id="post-tag" class="select">
+                      <option value="Outlet">Outlet</option>
+                      <option value="Menu">Menu</option>
+                      <option value="Dapur">Dapur</option>
+                      <option value="Komunitas">Komunitas</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="post-date">Tanggal</label>
+                    <input type="date" id="post-date" class="input" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="post-excerpt">Ringkasan (Tampil di Kartu)</label>
+                  <textarea id="post-excerpt" class="textarea" style="min-height: 76px;" placeholder="Ringkasan singkat 1–2 kalimat." required></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="post-content">Isi Lengkap Catatan</label>
+                  <textarea id="post-content" class="textarea" style="min-height: 120px;" placeholder="Tulis cerita atau pembaruan lengkap di sini..." required></textarea>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="post-published" checked />
+                  <span>Tayangkan di halaman publik</span>
+                </label>
+
+                <p id="post-form-error" role="alert" style="color: var(--status-danger); font-size: 0.85rem;" hidden></p>
+
+                <div style="display:flex; gap:0.6rem; margin-top:0.25rem;">
+                  <button type="submit" class="btn btn--primary" id="post-submit-btn" style="flex:1;">
+                    Simpan Catatan
+                  </button>
+                  <button type="button" class="btn btn--secondary" id="post-cancel-btn" hidden>
+                    Batal Edit
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div>
+              <div class="catalog-toolbar" style="margin-bottom: 1rem;">
+                <h2 style="font-size: 1.3rem;">Daftar Microblog</h2>
+              </div>
+              <div class="admin-list" id="admin-post-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="js/store.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/admin.js"></script>
+</body>
+</html>

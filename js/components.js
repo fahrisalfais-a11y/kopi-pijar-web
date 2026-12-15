@@ -1,0 +1,166 @@
+/**
+ * Kopi Pijar — Reusable UI Component Renderers
+ *
+ * Pure DOM/HTML builders with strict HTML escaping so user-created admin
+ * content stored in localStorage can never inject arbitrary markup.
+ */
+(function initComponents(global) {
+  'use strict';
+
+  function escapeHTML(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeImageUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (!trimmed) return 'assets/menu/kopi-susu-gula-aren.jpg';
+    // Allow safe relative paths or http/https URLs only
+    if (/^(assets\/|https?:\/\/)/i.test(trimmed)) {
+      return trimmed;
+    }
+    return 'assets/menu/kopi-susu-gula-aren.jpg';
+  }
+
+  function createSkeletonCards(count) {
+    const items = [];
+    for (let i = 0; i < count; i += 1) {
+      items.push(`
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-block" style="height: 170px;"></div>
+          <div class="skeleton-block" style="height: 22px; width: 72%;"></div>
+          <div class="skeleton-block" style="height: 16px; width: 92%;"></div>
+          <div class="skeleton-block" style="height: 40px; width: 100%;"></div>
+        </div>
+      `);
+    }
+    return items.join('');
+  }
+
+  function createStateBox(options) {
+    const { title, description, isError, actionLabel, actionAttr } = options;
+    const cls = isError ? 'state-box state-box--error' : 'state-box';
+    const buttonHtml = actionLabel
+      ? `<button type="button" class="btn btn--secondary btn--sm" ${actionAttr || ''}>${escapeHTML(actionLabel)}</button>`
+      : '';
+    return `
+      <div class="${cls}" role="${isError ? 'alert' : 'status'}">
+        <h3>${escapeHTML(title)}</h3>
+        <p>${escapeHTML(description)}</p>
+        ${buttonHtml}
+      </div>
+    `;
+  }
+
+  function createProductCard(product) {
+    const priceText = global.PijarStore.formatRupiah(product.price);
+    const imgSrc = sanitizeImageUrl(product.image);
+    const statusBadge = product.available
+      ? '<span class="badge badge--ok">Tersedia</span>'
+      : '<span class="badge badge--danger">Habis</span>';
+    const bestBadge = product.bestSeller
+      ? '<span class="badge badge--gold">Favorit</span>'
+      : `<span class="badge">${escapeHTML(product.category)}</span>`;
+
+    return `
+      <article class="product-card" data-product-id="${escapeHTML(product.id)}">
+        <div class="product-media">
+          <img
+            src="${escapeHTML(imgSrc)}"
+            alt="${escapeHTML(product.name)}"
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="360"
+          />
+          <div class="product-badges">
+            ${bestBadge}
+            ${statusBadge}
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-header">
+            <h3>${escapeHTML(product.name)}</h3>
+            <span class="product-price tabular">${escapeHTML(priceText)}</span>
+          </div>
+          <p class="product-desc">${escapeHTML(product.description)}</p>
+          <p class="product-meta">${escapeHTML(product.variantNote)}</p>
+          <div class="product-actions">
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              data-action="detail-product"
+              data-id="${escapeHTML(product.id)}"
+            >
+              Detail
+            </button>
+            <button
+              type="button"
+              class="btn btn--primary btn--sm"
+              data-action="add-cart"
+              data-id="${escapeHTML(product.id)}"
+              ${product.available ? '' : 'disabled'}
+            >
+              ${product.available ? '+ Tambah' : 'Habis'}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function createBlogCard(post) {
+    const dateLabel = global.PijarStore.formatDateID(post.date);
+    return `
+      <article class="blog-card" data-post-id="${escapeHTML(post.id)}">
+        <div class="blog-meta">
+          <span class="blog-tag">${escapeHTML(post.tag)}</span>
+          <time datetime="${escapeHTML(post.date)}">${escapeHTML(dateLabel)}</time>
+        </div>
+        <h3>${escapeHTML(post.title)}</h3>
+        <p class="blog-excerpt">${escapeHTML(post.excerpt)}</p>
+        <button
+          type="button"
+          class="blog-read-btn"
+          data-action="read-post"
+          data-id="${escapeHTML(post.id)}"
+        >
+          Baca catatan <span aria-hidden="true">&rarr;</span>
+        </button>
+      </article>
+    `;
+  }
+
+  function showToast(message, isError) {
+    let region = document.getElementById('toast-region');
+    if (!region) {
+      region = document.createElement('div');
+      region.id = 'toast-region';
+      region.className = 'toast-region';
+      region.setAttribute('aria-live', 'polite');
+      document.body.appendChild(region);
+    }
+    const toast = document.createElement('div');
+    toast.className = isError ? 'toast toast--error' : 'toast';
+    toast.textContent = message;
+    region.appendChild(toast);
+
+    window.setTimeout(() => {
+      toast.remove();
+    }, 3200);
+  }
+
+  global.PijarUI = {
+    escapeHTML,
+    sanitizeImageUrl,
+    createSkeletonCards,
+    createStateBox,
+    createProductCard,
+    createBlogCard,
+    showToast,
+  };
+})(window);
