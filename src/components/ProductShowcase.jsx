@@ -1,5 +1,28 @@
 import { useMemo, useState } from 'react';
+import ReadingMorphCard from '@/components/ui/reading-morph-card';
 import { CATEGORIES, formatRupiah, getStationLabel, sanitizeImageUrl } from '../lib/store';
+
+function buildProductScenes(product, allProducts) {
+  const ownSrc = sanitizeImageUrl(product.image);
+  const scenes = [{ src: ownSrc, alt: product.name }];
+  const seen = new Set([ownSrc]);
+
+  const candidates = [
+    ...allProducts.filter((item) => item.id !== product.id && item.category === product.category),
+    ...allProducts.filter((item) => item.id !== product.id && item.category !== product.category),
+  ];
+
+  for (const item of candidates) {
+    const src = sanitizeImageUrl(item.image);
+    if (!seen.has(src)) {
+      seen.add(src);
+      scenes.push({ src, alt: `${item.name} (${item.category})` });
+    }
+    if (scenes.length >= 3) break;
+  }
+
+  return scenes;
+}
 
 export default function ProductShowcase({
   products,
@@ -39,6 +62,9 @@ export default function ProductShowcase({
             </h2>
             <p className="mt-2 text-ink-secondary">
               Tersimpan di browser agar selaras langsung dengan manajemen produk di Admin Dashboard.
+            </p>
+            <p className="mt-1 text-[0.84rem] text-ink-muted">
+              Arahkan kursor atau ketuk kartu untuk melihat galeri, catatan racikan, dan tombol tambah keranjang.
             </p>
           </div>
           <button
@@ -99,15 +125,14 @@ export default function ProductShowcase({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           {loading &&
             Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex flex-col gap-3.5 rounded-[12px] bg-card p-5" aria-hidden="true">
-                <div className="h-[170px] animate-pulse rounded-[6px] bg-card-hover" />
-                <div className="h-5 w-3/4 animate-pulse rounded-[6px] bg-card-hover" />
-                <div className="h-4 w-11/12 animate-pulse rounded-[6px] bg-card-hover" />
-                <div className="h-11 w-full animate-pulse rounded-[6px] bg-card-hover" />
-              </div>
+              <div
+                key={i}
+                className="h-[456px] animate-pulse rounded-[22px] bg-card"
+                aria-hidden="true"
+              />
             ))}
 
           {!loading && error && (
@@ -165,61 +190,39 @@ export default function ProductShowcase({
             !error &&
             filtered.map((product) => {
               const station = getStationLabel(product.category);
-              const categoryText = product.bestSeller
-                ? `${station} · Favorit`
+              const subtitle = product.bestSeller
+                ? `${station} · ${product.category} · Favorit`
                 : `${station} · ${product.category}`;
+              const synopsis = `${product.description} ${product.variantNote || ''}`.trim();
+              const scenes = buildProductScenes(product, products);
+              const stats = [
+                { value: formatRupiah(product.price), label: 'Harga' },
+                { value: product.available ? 'Tersedia' : 'Habis', label: 'Status' },
+                { value: station, label: 'Stasiun' },
+                {
+                  value: product.bestSeller ? 'Favorit' : product.category,
+                  label: 'Pilihan',
+                  restOnly: true,
+                },
+              ];
+
               return (
-                <article
+                <ReadingMorphCard
                   key={product.id}
-                  className="hover-lift group flex flex-col overflow-hidden rounded-[12px] bg-card"
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-void">
-                    <img
-                      src={sanitizeImageUrl(product.image)}
-                      alt={product.name}
-                      width="480"
-                      height="360"
-                      loading="lazy"
-                      decoding="async"
-                      className="hover-zoom-img h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col gap-2 p-5">
-                    <div className="flex items-center justify-between gap-2 text-[0.8rem] text-ink-muted">
-                      <span>{categoryText}</span>
-                      <span className={product.available ? 'font-semibold text-ok' : 'font-semibold text-danger-text'}>
-                        {product.available ? 'Tersedia' : 'Habis'}
-                      </span>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-[1.15rem] font-bold">{product.name}</h3>
-                      <span className="font-display text-[1.08rem] font-extrabold text-pijar tabular-nums whitespace-nowrap">
-                        {formatRupiah(product.price)}
-                      </span>
-                    </div>
-                    <p className="line-clamp-2 text-[0.9rem] leading-relaxed text-ink-secondary">
-                      {product.description}
-                    </p>
-                    <p className="text-[0.82rem] text-ink-muted">{product.variantNote}</p>
-                    <div className="mt-auto flex gap-2.5 pt-3">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProduct(product)}
-                        className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-void px-3 text-sm font-semibold text-ink-primary hover:border-line-hover active:scale-[0.97]"
-                      >
-                        Detail
-                      </button>
-                      <button
-                        type="button"
-                        disabled={!product.available}
-                        onClick={() => onAddToCart(product)}
-                        className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] bg-pijar px-3 text-sm font-semibold text-ink-dark hover:bg-pijar-hover active:scale-[0.97] disabled:opacity-45"
-                      >
-                        {product.available ? '+ Tambah' : 'Habis'}
-                      </button>
-                    </div>
-                  </div>
-                </article>
+                  width="100%"
+                  height="456px"
+                  fontHref={null}
+                  title={product.name}
+                  author={subtitle}
+                  synopsis={synopsis}
+                  scenes={scenes}
+                  stats={stats}
+                  resumeLabel={product.available ? '+ Keranjang' : 'Habis'}
+                  disabled={!product.available}
+                  onResume={() => onAddToCart(product)}
+                  detailLabel="Detail"
+                  onDetail={() => onSelectProduct(product)}
+                />
               );
             })}
         </div>
