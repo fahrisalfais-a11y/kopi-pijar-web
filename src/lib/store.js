@@ -355,6 +355,12 @@ export function clearCart() {
   return [];
 }
 
+export function restoreCart(items) {
+  const safe = Array.isArray(items) ? items : [];
+  safeWrite(STORAGE_KEYS.cart, safe);
+  return safe;
+}
+
 export function getDemoSession() {
   const res = safeRead(STORAGE_KEYS.session);
   if (!res.ok || !res.value) return null;

@@ -38,6 +38,7 @@
     color-scheme: dark;
     background-color: var(--color-void);
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
   }
 
   body {
@@ -49,6 +50,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    font-optical-sizing: auto;
     letter-spacing: 0;
     line-height: 1.15;
     color: var(--color-ink-primary);
@@ -87,6 +89,24 @@
   display: none;
 }
 
+/* Apple Material: Translucent dark frosted chrome (zero gradients) */
+.apple-frosted {
+  background-color: rgba(20, 20, 20, 0.82);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Dim-to-focus background recession when a modal or sheet is active */
+.page-recede {
+  transition: transform 320ms var(--ease-drawer), opacity 240ms ease;
+  transform-origin: center top;
+}
+
+.page-recede--active {
+  transform: scale(0.985);
+  opacity: 0.72;
+}
+
 /* Hover lift gated strictly to pointer-fine devices (no sticky mobile hover) */
 @media (hover: hover) and (pointer: fine) {
   .hover-lift {
@@ -107,7 +127,7 @@
   }
 }
 
-/* Reduced motion: calm opacity fade, zero transform motion */
+/* Accessibility Signal 1: Reduced Motion (calm opacity fade, zero transforms) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -115,8 +135,38 @@
 
   .hover-lift,
   .hover-zoom-img,
-  .stack-card-motion {
+  .stack-card-motion,
+  .page-recede {
     transform: none !important;
     transition: opacity 180ms ease, background-color 180ms ease !important;
+  }
+
+  .page-recede--active {
+    transform: none !important;
+    opacity: 0.82;
+  }
+}
+
+/* Accessibility Signal 2: Reduced Transparency (solid opaque chrome, drop blur) */
+@media (prefers-reduced-transparency: reduce) {
+  .apple-frosted {
+    background-color: var(--color-elevated);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Accessibility Signal 3: More Contrast (stronger borders & pure high-contrast ink) */
+@media (prefers-contrast: more) {
+  :root {
+    --color-ink-primary: #ffffff;
+    --color-ink-secondary: #e2dcd2;
+    --color-line: #6b6b6b;
+    --color-line-hover: #a3a3a3;
+  }
+
+  article,
+  .apple-frosted {
+    border: 1px solid #6b6b6b;
   }
 }

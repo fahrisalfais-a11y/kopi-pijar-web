@@ -19,8 +19,10 @@ import {
   getPosts,
   getProducts,
   resetDemoData,
+  restoreCart,
   updateCartQty,
 } from '../lib/store';
+import { haptic } from '../lib/physics';
 
 export default function StorefrontApp() {
   const [products, setProducts] = useState([]);
@@ -30,11 +32,17 @@ export default function StorefrontApp() {
   const [error, setError] = useState('');
   const [modal, setModal] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
 
-  const pushToast = useCallback((message, isError = false) => {
+  const pushToast = useCallback((message, options = {}) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-    setToasts((prev) => [...prev, { id, message, isError }]);
+    const normalized =
+      typeof options === 'boolean' ? { isError: options } : options;
+    setToasts((prev) => [
+      ...prev,
+      { id, message, isError: Boolean(normalized.isError), action: normalized.action || null },
+    ]);
   }, []);
 
   const dismissToast = useCallback((id) => {
@@ -66,9 +74,11 @@ export default function StorefrontApp() {
   const handleAddToCart = useCallback(
     (product) => {
       if (!product || !product.available) {
-        pushToast('Menu sedang tidak tersedia.', true);
+        haptic([12, 24, 12]);
+        pushToast('Menu sedang tidak tersedia.', { isError: true });
         return;
       }
+      haptic(8);
       setCart(addToCart(product.id));
       pushToast(`${product.name} ditambahkan ke keranjang.`);
     },
@@ -87,10 +97,21 @@ export default function StorefrontApp() {
     setCart(updateCartQty(productId, delta));
   }, []);
 
+  // Apple Agency: instant clear with 5s Undo button (no blocking confirm)
   const handleClearCart = useCallback(() => {
+    const snapshot = [...cart];
+    if (snapshot.length === 0) return;
     setCart(clearCart());
-    pushToast('Keranjang dikosongkan.');
-  }, [pushToast]);
+    pushToast('Keranjang dikosongkan.', {
+      action: {
+        label: 'Urungkan',
+        onClick: () => {
+          setCart(restoreCart(snapshot));
+          pushToast('Isi keranjang dipulihkan.');
+        },
+      },
+    });
+  }, [cart, pushToast]);
 
   const handleSubmitOrder = useCallback(
     (destination, totalLabel) => {
@@ -108,6 +129,7 @@ export default function StorefrontApp() {
   }, [loadData, pushToast]);
 
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const anyOverlayOpen = Boolean(modal) || cartOpen || mobileSheetOpen;
 
   return (
     <div className="min-h-screen bg-void text-ink-primary">
@@ -118,43 +140,50 @@ export default function StorefrontApp() {
         Langsung ke konten utama
       </a>
 
-      <Header cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
+      <Header
+        cartCount={cartCount}
+        onOpenCart={() => setCartOpen(true)}
+        onSheetChange={setMobileSheetOpen}
+      />
 
-      <main id="main-content">
-        <Hero onQuickAddFeatured={handleQuickAddFeatured} />
+      {/* Dim-to-focus background recession when a modal or sheet is active */}
+      <div className={['page-recede', anyOverlayOpen ? 'page-recede--active' : ''].join(' ')}>
+        <main id="main-content">
+          <Hero onQuickAddFeatured={handleQuickAddFeatured} />
 
-        <MenuRail
-          products={products}
-          onSelectProduct={(product) => setModal({ type: 'product', item: product })}
-        />
+          <MenuRail
+            products={products}
+            onSelectProduct={(product) => setModal({ type: 'product', item: product })}
+          />
 
-        <AboutStack />
+          <AboutStack />
 
-        <Features />
+          <Features />
 
-        <ProductShowcase
-          products={products}
-          loading={loading}
-          error={error}
-          cartCount={cartCount}
-          onOpenCart={() => setCartOpen(true)}
-          onSelectProduct={(product) => setModal({ type: 'product', item: product })}
-          onAddToCart={handleAddToCart}
-          onRecoverDemo={handleRecoverDemo}
-        />
+          <ProductShowcase
+            products={products}
+            loading={loading}
+            error={error}
+            cartCount={cartCount}
+            onOpenCart={() => setCartOpen(true)}
+            onSelectProduct={(product) => setModal({ type: 'product', item: product })}
+            onAddToCart={handleAddToCart}
+            onRecoverDemo={handleRecoverDemo}
+          />
 
-        <SocialProof />
+          <SocialProof />
 
-        <MicroblogSection
-          posts={posts}
-          loading={loading}
-          error={error}
-          onReadPost={(post) => setModal({ type: 'post', item: post })}
-          onRecoverDemo={handleRecoverDemo}
-        />
-      </main>
+          <MicroblogSection
+            posts={posts}
+            loading={loading}
+            error={error}
+            onReadPost={(post) => setModal({ type: 'post', item: post })}
+            onRecoverDemo={handleRecoverDemo}
+          />
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
 
       <DetailModal
         modal={modal}
