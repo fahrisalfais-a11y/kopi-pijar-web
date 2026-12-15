@@ -46,7 +46,7 @@ function ToastItem({ toast, onDismiss }) {
         }
       }}
       className={[
-        'pointer-events-auto min-w-[240px] max-w-[360px] rounded-[6px] border bg-[#222222] px-4 py-3 text-sm font-medium text-ink-primary shadow-[0_14px_32px_rgba(0,0,0,0.5)]',
+        'pointer-events-auto min-w-[240px] max-w-[360px] rounded-[6px] border bg-card-hover px-4 py-3 text-sm font-medium text-ink-primary shadow-[0_14px_32px_rgba(0,0,0,0.5)]',
         toast.isError ? 'border-danger' : 'border-pijar',
       ].join(' ')}
     >

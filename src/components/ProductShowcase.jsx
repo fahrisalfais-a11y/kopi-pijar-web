@@ -103,10 +103,10 @@ export default function ProductShowcase({
           {loading &&
             Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="flex flex-col gap-3.5 rounded-[12px] bg-card p-5" aria-hidden="true">
-                <div className="h-[170px] animate-pulse rounded-[6px] bg-[#242424]" />
-                <div className="h-5 w-3/4 animate-pulse rounded-[6px] bg-[#242424]" />
-                <div className="h-4 w-11/12 animate-pulse rounded-[6px] bg-[#242424]" />
-                <div className="h-11 w-full animate-pulse rounded-[6px] bg-[#242424]" />
+                <div className="h-[170px] animate-pulse rounded-[6px] bg-card-hover" />
+                <div className="h-5 w-3/4 animate-pulse rounded-[6px] bg-card-hover" />
+                <div className="h-4 w-11/12 animate-pulse rounded-[6px] bg-card-hover" />
+                <div className="h-11 w-full animate-pulse rounded-[6px] bg-card-hover" />
               </div>
             ))}
 

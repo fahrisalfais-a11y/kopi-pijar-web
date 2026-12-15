@@ -137,7 +137,7 @@ export default function Header({ cartCount, onOpenCart }) {
           if (event.target === event.currentTarget) closeMobile();
         }}
         className={[
-          'fixed inset-0 z-50 flex justify-end bg-black/80 transition-[opacity,visibility] duration-200 md:hidden',
+          'fixed inset-0 z-50 flex justify-end bg-void/85 transition-[opacity,visibility] duration-200 md:hidden',
           mobileOpen ? 'opacity-100 visible pointer-events-auto' : 'opacity-0 invisible pointer-events-none',
         ].join(' ')}
       >

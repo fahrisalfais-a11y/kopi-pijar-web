@@ -91,7 +91,7 @@ export default function Hero({ onQuickAddFeatured }) {
 
         {/* Interactive Signature Product Mockup (Right) */}
         <div aria-label="Pratinjau produk unggulan Kopi Pijar">
-          <div className="group rounded-[12px] bg-card p-5 transition-colors duration-200 hover:bg-[#1b1b1b]">
+          <div className="group rounded-[12px] bg-card p-5 transition-colors duration-200 hover:bg-card-hover">
             <div className="mb-3.5 flex items-center justify-between gap-3 text-[0.84rem] text-ink-secondary">
               <span className="font-semibold text-pijar">Meja 9 · Area Luar</span>
               <span>Bar Kopi Pijar</span>

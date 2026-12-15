@@ -110,7 +110,7 @@ export default function StorefrontApp() {
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
-    <div className="min-h-screen bg-void text-ink-primary">
+    <div className="texture-contour min-h-screen bg-void text-ink-primary">
       <a
         href="#main-content"
         className="fixed -top-24 left-4 z-50 rounded-[6px] bg-pijar px-4 py-3 font-bold text-ink-dark transition-[top] duration-150 focus:top-4"

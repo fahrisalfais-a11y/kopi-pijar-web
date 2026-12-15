@@ -14,7 +14,7 @@ const AREA_CARDS = [
     range: 'Meja 8 - 9',
     title: 'Teras santai untuk singgah cepat atau berdua',
     body: 'Dua meja teras dengan angin malam yang nyaman. Pesanan kopi dingin dan mie dapur diantar hangat tanpa menunggu di kasir.',
-    bgClass: 'bg-[#1a1a1a]',
+    bgClass: 'bg-card-hover',
     topClass: 'lg:top-[152px]',
   },
   {
@@ -22,7 +22,7 @@ const AREA_CARDS = [
     range: 'Meja 10 - 13',
     title: 'Area paling ramai mulai pukul 20.00',
     body: 'Empat meja terbuka di seberang jalan untuk rombongan teman malam. Cukup pesan dari ponsel dan pesanan langsung masuk ke bar serta dapur.',
-    bgClass: 'bg-card-warm',
+    bgClass: 'bg-card-accent',
     topClass: 'lg:top-[212px]',
   },
 ];

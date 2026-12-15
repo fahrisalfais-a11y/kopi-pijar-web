@@ -4,28 +4,33 @@
   --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Solid Flat Palette (Zero Gradients) */
-  --color-void: #0a0a0a;
-  --color-elevated: #141414;
-  --color-card: #171717;
-  --color-card-hover: #202020;
-  --color-card-warm: #1f1d17;
-  --color-line: #2b2b2b;
-  --color-line-hover: #474747;
+  /*
+   * Dusk palette (Zero Gradients).
+   * Brand pair: #23253A (card) + #8D99AE (pijar / ink-muted). The rest are
+   * shades of the same two hues, checked for WCAG AA (>= 4.5:1) for text on
+   * every surface they are used on.
+   */
+  --color-void: #1a1c2d;
+  --color-elevated: #1f2135;
+  --color-card: #23253a;
+  --color-card-hover: #2a2d45;
+  --color-card-accent: #283042;
+  --color-line: #343857;
+  --color-line-hover: #4d5470;
 
-  --color-ink-primary: #f5f2eb;
-  --color-ink-secondary: #b8b0a5;
-  --color-ink-muted: #8c847a;
-  --color-ink-dark: #12100d;
+  --color-ink-primary: #eef0f6;
+  --color-ink-secondary: #c2c9d8;
+  --color-ink-muted: #8d99ae;
+  --color-ink-dark: #1a1c2d;
 
-  --color-pijar: #f2b705;
-  --color-pijar-hover: #ffca2c;
+  --color-pijar: #8d99ae;
+  --color-pijar-hover: #a9b4ca;
 
   --color-ok: #86efac;
-  --color-warn-bg: #262010;
+  --color-warn-bg: #2e2c25;
   --color-warn-text: #fde68a;
   --color-danger: #f87171;
-  --color-danger-bg: #2a1414;
+  --color-danger-bg: #36202d;
   --color-danger-text: #fecaca;
 
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -76,6 +81,29 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+}
+
+/*
+ * Contour-line texture: flat topographic lines, no gradients. The SVG is used
+ * as a mask so the line colour comes from the --color-pijar token. Fixed to
+ * the viewport so there are no hard edges between sections; opaque cards and
+ * the footer simply sit on top of it.
+ */
+.texture-contour {
+  position: relative;
+  isolation: isolate;
+}
+
+.texture-contour::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-pijar);
+  opacity: 0.11;
+  -webkit-mask: url("./assets/contour.svg") center / cover no-repeat;
+  mask: url("./assets/contour.svg") center / cover no-repeat;
 }
 
 .no-scrollbar {

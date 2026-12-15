@@ -671,7 +671,7 @@ export default function AdminApp() {
                             <button
                               type="button"
                               onClick={() => handleDeleteProduct(product.id)}
-                              className="inline-flex min-h-11 items-center rounded-[6px] bg-danger-bg px-3.5 text-sm font-semibold text-danger-text hover:bg-[#3b1919] active:scale-[0.97]"
+                              className="inline-flex min-h-11 items-center rounded-[6px] bg-danger-bg px-3.5 text-sm font-semibold text-danger-text hover:bg-[#46283a] active:scale-[0.97]"
                             >
                               Hapus
                             </button>
@@ -853,7 +853,7 @@ export default function AdminApp() {
                             <button
                               type="button"
                               onClick={() => handleDeletePost(post.id)}
-                              className="inline-flex min-h-11 items-center rounded-[6px] bg-danger-bg px-3.5 text-sm font-semibold text-danger-text hover:bg-[#3b1919] active:scale-[0.97]"
+                              className="inline-flex min-h-11 items-center rounded-[6px] bg-danger-bg px-3.5 text-sm font-semibold text-danger-text hover:bg-[#46283a] active:scale-[0.97]"
                             >
                               Hapus
                             </button>

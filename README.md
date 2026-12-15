@@ -6,7 +6,8 @@ Website e-commerce B2C yang ringan, responsif, dan cepat untuk **Kopi Pijar**, d
 
 - **Stack**: React 19 + Tailwind CSS v4 (`@tailwindcss/vite`) + Vite multi-page (`index.html` & `admin.html`).
 - **Header (`21st.dev` inspired)**: Diadaptasi dari *Header 2* (`@shaban`) dan *Centered Nav Header* (`@olewandowski1`) dengan transisi menyusut halus menjadi floating bar datar saat scroll, logo kiri, 3 tautan tengah (`Tentang`, `Menu`, `Catatan`), 1 CTA utama kanan (`Pesan Sekarang`), serta mobile slide-over sheet.
-- **Zero Gradient & Solid Flat Palette**: `#0A0A0A`, `#141414`, `#171717`, `#F2B705`, `#F5F2EB`, `#B8B0A5`.
+- **Zero Gradient & Solid Flat Palette (Dusk)**: pasangan merek `#23253A` (permukaan kartu) dan `#8D99AE` (aksen & teks sekunder), dengan turunan `#1A1C2D`, `#1F2135`, `#2A2D45`, `#343857`, `#EEF0F6`, `#C2C9D8`. Semua token ada di `src/index.css`.
+- **Tekstur Contour Lines**: garis kontur topografi datar (`src/assets/contour.svg`) sebagai latar halaman storefront lewat kelas `.texture-contour` (CSS mask, warna mengikuti token `--color-pijar`, opacity 11%, tanpa gradien).
 - **Pairing 2 Font Google Fonts**: `Bricolage Grotesque` (Display/Heading) + `Plus Jakarta Sans` (Body/UI).
 - **Admin Dashboard Demo (`admin.html`)**: CRUD Produk & Microblog tersimpan lokal di `localStorage` dan langsung sinkron dengan katalog publik.
 
