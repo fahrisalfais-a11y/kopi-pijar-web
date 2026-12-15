@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kopi Pijar — Nocturnal Pijar Dark Design System
+   Kopi Pijar: Nocturnal Pijar Dark Design System
    Typography: Bricolage Grotesque (Display) + Plus Jakarta Sans (Body/UI)
    Palette: Deep Charcoal (#0E0D0C) + Pijar Amber-Gold (#F2B705) + Caramel (#D18B47)
    ========================================================================== */
@@ -46,11 +46,12 @@
   --container-max: 1180px;
   --header-height: 76px;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 180ms;
-  --dur-mid: 320ms;
-  --dur-slow: 520ms;
+  /* Motion (Emil Kowalski design-engineering curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 200ms;
+  --dur-slow: 260ms;
 }
 
 /* ---------- Reset & Base ---------- */
@@ -95,6 +96,23 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+a[href],
+button,
+select,
+summary,
+label[for],
+input[type='checkbox'],
+input[type='radio'] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
 }
 
 a {
@@ -208,23 +226,12 @@ a {
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: inline-block;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--pijar-gold);
-}
-
-.eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--pijar-gold);
-  box-shadow: 0 0 12px rgba(242, 183, 5, 0.75);
 }
 
 h1,
@@ -294,21 +301,10 @@ p {
   box-shadow: 0 8px 24px rgba(242, 183, 5, 0.22);
 }
 
-.btn--primary:hover {
-  background: var(--pijar-gold-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(242, 183, 5, 0.3);
-}
-
 .btn--secondary {
   background: rgba(246, 242, 234, 0.05);
   border-color: var(--border-medium);
   color: var(--ink-primary);
-}
-
-.btn--secondary:hover {
-  background: rgba(246, 242, 234, 0.11);
-  border-color: rgba(246, 242, 234, 0.28);
 }
 
 .btn--ghost {
@@ -317,19 +313,10 @@ p {
   padding-inline: 0.9rem;
 }
 
-.btn--ghost:hover {
-  color: var(--ink-primary);
-  background: rgba(246, 242, 234, 0.06);
-}
-
 .btn--danger {
   background: var(--status-danger-bg);
   border-color: rgba(248, 113, 113, 0.32);
   color: #fecaca;
-}
-
-.btn--danger:hover {
-  background: rgba(248, 113, 113, 0.22);
 }
 
 .btn--sm {
@@ -423,16 +410,11 @@ p {
 
 .nav-links a {
   padding: 0.55rem 0.95rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: 0.93rem;
   font-weight: 500;
   color: var(--ink-secondary);
   transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
-}
-
-.nav-links a:hover {
-  color: var(--ink-primary);
-  background: rgba(246, 242, 234, 0.07);
 }
 
 .header-cta {
@@ -467,7 +449,11 @@ p {
   background: rgba(246, 242, 234, 0.04);
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.menu-toggle:active {
+  transform: scale(0.97);
 }
 
 /* ---------- Hero Section ---------- */
@@ -559,11 +545,6 @@ p {
   transition: transform var(--dur-mid) var(--ease-out), border-color var(--dur-mid) var(--ease-out);
 }
 
-.mockup-stage:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-accent);
-}
-
 .mockup-topbar {
   display: flex;
   align-items: center;
@@ -577,7 +558,6 @@ p {
 .live-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
   padding: 0.32rem 0.72rem;
   border-radius: var(--radius-pill);
   background: var(--pijar-gold-soft);
@@ -585,14 +565,6 @@ p {
   color: var(--pijar-gold);
   font-weight: 700;
   font-size: 0.75rem;
-}
-
-.live-pill::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--pijar-gold);
 }
 
 .mockup-photo-wrap {
@@ -611,18 +583,13 @@ p {
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
-.mockup-stage:hover .mockup-photo-wrap img {
-  transform: scale(1.03);
-}
-
 .mockup-badge-float {
   position: absolute;
   left: 12px;
   bottom: 12px;
   padding: 0.45rem 0.8rem;
   border-radius: var(--radius-sm);
-  background: rgba(14, 13, 12, 0.84);
-  backdrop-filter: blur(8px);
+  background: rgba(14, 13, 12, 0.92);
   border: 1px solid var(--border-medium);
   font-size: 0.78rem;
   font-weight: 600;
@@ -667,7 +634,15 @@ p {
 
 button.chip {
   min-height: 44px;
-  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+button.chip:active {
+  transform: scale(0.97);
 }
 
 .chip--active {
@@ -800,10 +775,30 @@ button.chip {
     background-color var(--dur-mid) var(--ease-out);
 }
 
-.feature-card:hover {
-  transform: translateY(-4px);
+.feature-card--lead {
+  background:
+    linear-gradient(180deg, rgba(242, 183, 5, 0.08), rgba(28, 25, 22, 0) 44%),
+    var(--bg-card);
   border-color: var(--border-accent);
-  background: var(--bg-card-hover);
+}
+
+.feature-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.feature-index {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.feature-card--lead .feature-index {
+  color: var(--pijar-gold);
 }
 
 .feature-card p {
@@ -837,13 +832,15 @@ button.chip {
   color: var(--ink-secondary);
   font-size: 0.88rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: all var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.filter-btn:hover {
-  border-color: var(--border-medium);
-  color: var(--ink-primary);
+.filter-btn:active {
+  transform: scale(0.97);
 }
 
 .filter-btn[aria-pressed='true'],
@@ -862,7 +859,7 @@ button.chip {
   width: 100%;
   min-height: 48px;
   padding: 0.6rem 1rem 0.6rem 2.5rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-medium);
   background: var(--bg-card);
   color: var(--ink-primary);
@@ -901,12 +898,6 @@ button.chip {
     box-shadow var(--dur-mid) var(--ease-out);
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-accent);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-}
-
 .product-media {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -919,10 +910,6 @@ button.chip {
   height: 100%;
   object-fit: cover;
   transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.product-card:hover .product-media img {
-  transform: scale(1.04);
 }
 
 .product-badges {
@@ -944,8 +931,7 @@ button.chip {
   border-radius: var(--radius-pill);
   font-size: 0.74rem;
   font-weight: 700;
-  background: rgba(14, 13, 12, 0.82);
-  backdrop-filter: blur(6px);
+  background: rgba(14, 13, 12, 0.92);
   border: 1px solid var(--border-medium);
   color: var(--ink-primary);
 }
@@ -1095,11 +1081,6 @@ button.chip {
   transition: transform var(--dur-mid) var(--ease-out), border-color var(--dur-mid) var(--ease-out);
 }
 
-.blog-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-accent);
-}
-
 .blog-meta {
   display: flex;
   align-items: center;
@@ -1137,14 +1118,14 @@ button.chip {
   color: var(--pijar-gold);
   font-weight: 700;
   font-size: 0.88rem;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
-.blog-read-btn:hover {
-  color: var(--pijar-gold-hover);
+.blog-read-btn:active {
+  transform: scale(0.97);
 }
 
 /* ---------- Loading, Empty & Error States ---------- */
@@ -1262,14 +1243,23 @@ button.chip {
 .renderer-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.72rem;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-medium);
   background: var(--bg-card);
   color: var(--ink-secondary);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.renderer-pill:active {
+  transform: scale(0.97);
 }
 
 .renderer-dot {
@@ -1277,9 +1267,14 @@ button.chip {
   height: 7px;
   border-radius: 50%;
   background: var(--pijar-gold);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-/* ---------- Modal & Slide-Over Cart Drawer ---------- */
+.renderer-pill[aria-pressed='true'] .renderer-dot {
+  background: var(--ink-muted);
+}
+
+/* ---------- Modal & Slide-Over Cart Drawer (Interruptible Enter/Exit) ---------- */
 
 .overlay {
   position: fixed;
@@ -1291,10 +1286,21 @@ button.chip {
   align-items: center;
   justify-content: center;
   padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    visibility 0s linear 180ms;
 }
 
-.overlay[hidden] {
-  display: none;
+.overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 220ms var(--ease-out),
+    visibility 0s linear 0s;
 }
 
 .overlay--drawer {
@@ -1311,6 +1317,19 @@ button.chip {
   border-radius: var(--radius-lg);
   padding: 1.65rem;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  transform: scale(0.96) translateY(8px);
+  opacity: 0;
+  transition:
+    transform 180ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+.overlay.is-open .modal-panel {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 200ms var(--ease-out);
 }
 
 .drawer-panel {
@@ -1321,6 +1340,13 @@ button.chip {
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
+  transform: translateX(100%);
+  transition: transform 240ms var(--ease-drawer);
+}
+
+.overlay.is-open .drawer-panel {
+  transform: translateX(0);
+  transition: transform 340ms var(--ease-drawer);
 }
 
 .modal-head {
@@ -1390,13 +1416,15 @@ button.chip {
   border: 1px solid var(--border-medium);
   background: var(--bg-elevated);
   color: var(--ink-primary);
-  cursor: pointer;
   font-weight: 700;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
-.qty-btn:hover {
-  border-color: var(--pijar-gold);
-  color: var(--pijar-gold);
+.qty-btn:active {
+  transform: scale(0.97);
 }
 
 .cart-footer {
@@ -1657,23 +1685,133 @@ button.chip {
   font-size: 0.88rem;
   font-weight: 500;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 360ms ease, transform 360ms ease;
+}
+
+@starting-style {
+  .toast {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 200ms ease, transform 200ms ease;
 }
 
 .toast--error {
   border-color: rgba(248, 113, 113, 0.5);
 }
 
-/* ---------- Reveal Animation ---------- */
+/* ---------- Reveal Animation (Non-Uniform Stagger) ---------- */
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(10px);
   transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.features-grid .reveal:nth-child(2),
+.testimonials-grid .reveal:nth-child(2),
+.blog-grid .reveal:nth-child(2) {
+  transition-delay: 45ms;
+}
+
+.features-grid .reveal:nth-child(3),
+.testimonials-grid .reveal:nth-child(3),
+.blog-grid .reveal:nth-child(3) {
+  transition-delay: 85ms;
+}
+
+/* ---------- Pointer-Fine Hover Gate (Prevents Sticky Touch Hover) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: var(--pijar-gold-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(242, 183, 5, 0.3);
+  }
+
+  .btn--secondary:hover {
+    background: rgba(246, 242, 234, 0.11);
+    border-color: rgba(246, 242, 234, 0.28);
+  }
+
+  .btn--ghost:hover {
+    color: var(--ink-primary);
+    background: rgba(246, 242, 234, 0.06);
+  }
+
+  .btn--danger:hover {
+    background: rgba(248, 113, 113, 0.22);
+  }
+
+  .nav-links a:hover {
+    color: var(--ink-primary);
+    background: rgba(246, 242, 234, 0.07);
+  }
+
+  .mockup-stage:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-accent);
+  }
+
+  .mockup-stage:hover .mockup-photo-wrap img {
+    transform: scale(1.03);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-accent);
+    background: var(--bg-card-hover);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--border-medium);
+    color: var(--ink-primary);
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-accent);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .product-card:hover .product-media img {
+    transform: scale(1.03);
+  }
+
+  .blog-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-accent);
+  }
+
+  .blog-read-btn:hover {
+    color: var(--pijar-gold-hover);
+  }
+
+  .qty-btn:hover {
+    border-color: var(--pijar-gold);
+    color: var(--pijar-gold);
+  }
+
+  .renderer-pill:hover {
+    border-color: var(--border-accent);
+    color: var(--ink-primary);
+  }
+
+  .footer-list a:hover {
+    color: var(--pijar-gold);
+  }
 }
 
 /* ---------- Responsive ---------- */
@@ -1745,23 +1883,32 @@ button.chip {
   }
 }
 
-/* ---------- Reduced Motion Preference ---------- */
+/* ---------- Reduced Motion Preference (Calm Fade, No Movement) ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .reveal,
+  .modal-panel,
+  .drawer-panel,
+  .toast,
+  .btn,
+  .feature-card,
+  .product-card,
+  .blog-card,
+  .mockup-stage {
+    transform: none !important;
+    transition: opacity 180ms ease, background-color 180ms ease, border-color 180ms ease !important;
+    transition-delay: 0ms !important;
+  }
+
+  .skeleton-block {
+    animation: none;
   }
 
   .reveal {
     opacity: 1;
-    transform: none;
   }
 }

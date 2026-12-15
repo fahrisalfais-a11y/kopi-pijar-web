@@ -1,5 +1,5 @@
 /**
- * Kopi Pijar — Reusable UI Component Renderers
+ * Kopi Pijar: Reusable UI Component Renderers
  *
  * Pure DOM/HTML builders with strict HTML escaping so user-created admin
  * content stored in localStorage can never inject arbitrary markup.
@@ -133,7 +133,7 @@
           data-action="read-post"
           data-id="${escapeHTML(post.id)}"
         >
-          Baca catatan <span aria-hidden="true">&rarr;</span>
+          Baca catatan
         </button>
       </article>
     `;
@@ -148,14 +148,48 @@
       region.setAttribute('aria-live', 'polite');
       document.body.appendChild(region);
     }
+
     const toast = document.createElement('div');
     toast.className = isError ? 'toast toast--error' : 'toast';
     toast.textContent = message;
     region.appendChild(toast);
 
-    window.setTimeout(() => {
-      toast.remove();
-    }, 3200);
+    // Sonner principle: pause auto-dismiss while hovered or when tab is hidden
+    let remaining = 3200;
+    let startedAt = Date.now();
+    let timerId = null;
+
+    function dismiss() {
+      document.removeEventListener('visibilitychange', onVisibility);
+      toast.classList.add('is-leaving');
+      window.setTimeout(() => toast.remove(), 220);
+    }
+
+    function startTimer() {
+      if (timerId !== null || document.visibilityState === 'hidden') return;
+      startedAt = Date.now();
+      timerId = window.setTimeout(dismiss, remaining);
+    }
+
+    function pauseTimer() {
+      if (timerId === null) return;
+      window.clearTimeout(timerId);
+      timerId = null;
+      remaining = Math.max(400, remaining - (Date.now() - startedAt));
+    }
+
+    function onVisibility() {
+      if (document.visibilityState === 'hidden') {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    toast.addEventListener('pointerenter', pauseTimer);
+    toast.addEventListener('pointerleave', startTimer);
+    document.addEventListener('visibilitychange', onVisibility);
+    startTimer();
   }
 
   global.PijarUI = {

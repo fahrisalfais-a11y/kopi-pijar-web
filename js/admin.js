@@ -1,5 +1,5 @@
 /**
- * Kopi Pijar — Admin Dashboard Controller (Demonstration Only)
+ * Kopi Pijar: Admin Dashboard Controller (Demonstration Only)
  *
  * Provides client-side demo login plus full Create, Read, Update, and Delete
  * workflows for Products and Microblog posts backed by localStorage.
@@ -76,7 +76,7 @@
 
   function populateImagePresets() {
     const presets = global.PijarStore.IMAGE_PRESETS;
-    const options = ['<option value="">— Pilih foto preset lokal —</option>'];
+    const options = ['<option value="">Pilih foto preset lokal</option>'];
     presets.forEach((preset) => {
       options.push(
         `<option value="${global.PijarUI.escapeHTML(preset.path)}">${global.PijarUI.escapeHTML(preset.label)}</option>`
@@ -170,6 +170,8 @@
                 class="admin-thumb"
                 src="${escapeHTML(sanitizeImageUrl(product.image))}"
                 alt="${escapeHTML(product.name)}"
+                width="56"
+                height="56"
                 loading="lazy"
               />
               <div class="admin-row-text">

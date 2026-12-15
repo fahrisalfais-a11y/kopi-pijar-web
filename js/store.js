@@ -1,5 +1,5 @@
 /**
- * Kopi Pijar — Client-Side Demo Data Store (localStorage)
+ * Kopi Pijar: Client-Side Demo Data Store (localStorage)
  *
  * Manages products, microblog updates, cart items, and demonstration-only
  * admin session state without requiring a backend database.
@@ -166,7 +166,7 @@
       title: 'Di Balik Es Kopi Klepon: Pandan Wangi & Gula Merah',
       tag: 'Menu',
       date: '2026-12-04',
-      excerpt: 'Kenapa Es Kopi Klepon jadi menu paling sering dipesan ulang di malam akhir pekan? Kuncinya ada di rasio gula merah.',
+      excerpt: 'Rasio sirup pandan dan gula merah yang kami racik tiap sore menjaga rasa Es Kopi Klepon tetap ringan sampai tegukan terakhir.',
       content: 'Kami meracik sirup pandan dan gula merah sendiri setiap sore agar aromanya tidak terlalu menyengat saat bertemu espresso. Hasilnya tetap ringan, manis pas, dan nyaman diminum sampai tegukan terakhir.',
       published: true,
     },

@@ -1,5 +1,5 @@
 /**
- * Kopi Pijar — Public Storefront Controller
+ * Kopi Pijar: Public Storefront Controller
  *
  * Handles catalog filtering, search, loading/empty/error states,
  * product detail & microblog modals, demo cart drawer, and scroll reveals.
@@ -150,18 +150,27 @@
       .join('');
   }
 
+  function isOverlayOpen(el) {
+    return Boolean(el && el.classList.contains('is-open'));
+  }
+
   function openModal(eyebrow, title, bodyHTML) {
     state.lastFocused = document.activeElement;
     els.modalEyebrow.textContent = eyebrow;
     els.modalTitle.textContent = title;
     els.modalBody.innerHTML = bodyHTML;
-    els.modal.hidden = false;
+    els.modal.removeAttribute('inert');
+    els.modal.setAttribute('aria-hidden', 'false');
+    els.modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     els.modalClose.focus();
   }
 
   function closeModal() {
-    els.modal.hidden = true;
+    if (!isOverlayOpen(els.modal)) return;
+    els.modal.classList.remove('is-open');
+    els.modal.setAttribute('aria-hidden', 'true');
+    els.modal.setAttribute('inert', '');
     document.body.style.overflow = '';
     if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
       state.lastFocused.focus();
@@ -180,6 +189,8 @@
         class="modal-photo"
         src="${escapeHTML(sanitizeImageUrl(product.image))}"
         alt="${escapeHTML(product.name)}"
+        width="560"
+        height="350"
       />
       <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:0.85rem;">
         <span class="badge">${escapeHTML(product.category)}</span>
@@ -263,7 +274,7 @@
         total += lineTotal;
         return `
           <div class="cart-item">
-            <img src="${escapeHTML(sanitizeImageUrl(product.image))}" alt="${escapeHTML(product.name)}" />
+            <img src="${escapeHTML(sanitizeImageUrl(product.image))}" alt="${escapeHTML(product.name)}" width="58" height="58" />
             <div class="cart-item-info">
               <h4>${escapeHTML(product.name)}</h4>
               <span class="product-meta tabular">${escapeHTML(global.PijarStore.formatRupiah(lineTotal))}</span>
@@ -286,13 +297,18 @@
   function openCartDrawer() {
     state.lastFocused = document.activeElement;
     renderCartDrawer();
-    els.cartDrawer.hidden = false;
+    els.cartDrawer.removeAttribute('inert');
+    els.cartDrawer.setAttribute('aria-hidden', 'false');
+    els.cartDrawer.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     els.cartClose.focus();
   }
 
   function closeCartDrawer() {
-    els.cartDrawer.hidden = true;
+    if (!isOverlayOpen(els.cartDrawer)) return;
+    els.cartDrawer.classList.remove('is-open');
+    els.cartDrawer.setAttribute('aria-hidden', 'true');
+    els.cartDrawer.setAttribute('inert', '');
     document.body.style.overflow = '';
     if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
       state.lastFocused.focus();
@@ -438,12 +454,12 @@
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        if (!els.modal.hidden) closeModal();
-        if (!els.cartDrawer.hidden) closeCartDrawer();
+        if (isOverlayOpen(els.modal)) closeModal();
+        if (isOverlayOpen(els.cartDrawer)) closeCartDrawer();
         return;
       }
-      if (!els.modal.hidden) trapFocus(els.modal, event);
-      if (!els.cartDrawer.hidden) trapFocus(els.cartDrawer, event);
+      if (isOverlayOpen(els.modal)) trapFocus(els.modal, event);
+      if (isOverlayOpen(els.cartDrawer)) trapFocus(els.cartDrawer, event);
     });
 
     els.cartItems.addEventListener('click', (event) => {
@@ -487,7 +503,7 @@
     // Live cross-tab sync when Admin Dashboard updates localStorage
     global.addEventListener('storage', () => {
       loadStoreData();
-      if (!els.cartDrawer.hidden) renderCartDrawer();
+      if (isOverlayOpen(els.cartDrawer)) renderCartDrawer();
     });
   }
 

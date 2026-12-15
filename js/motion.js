@@ -1,19 +1,24 @@
 /**
- * Kopi Pijar — Scroll-Responsive Three.js Graphic Motion
+ * Kopi Pijar: Scroll-Responsive Three.js Graphic Motion
  *
  * Uses Three.js WebGPURenderer (automatic WebGPU with WebGL2 backend fallback).
  * Creates lightweight floating warm "Pijar Embers" & sculptural roasted-gold
  * geometry that tracks scroll progress smoothly from Hero to Footer.
- * Respects prefers-reduced-motion and remains fully optional if GPU/CDN fails.
+ * Includes an accessible pause/resume toggle and respects prefers-reduced-motion.
  */
 (function initMotion(global) {
   'use strict';
 
   const statusEl = () => document.getElementById('renderer-status-text');
+  const toggleBtn = () => document.getElementById('motion-toggle');
 
-  function setStatus(label) {
+  function setStatus(label, disabled) {
     const el = statusEl();
     if (el) el.textContent = label;
+    const btn = toggleBtn();
+    if (btn && typeof disabled === 'boolean') {
+      btn.disabled = disabled;
+    }
   }
 
   async function bootScene(THREE) {
@@ -26,7 +31,7 @@
     const reducedMotion = global.matchMedia('(prefers-reduced-motion: reduce)');
     if (reducedMotion.matches) {
       canvas.style.display = 'none';
-      setStatus('Reduced Motion (Statis)');
+      setStatus('Reduced Motion (Statis)', true);
       return;
     }
 
@@ -48,7 +53,7 @@
             : null;
 
       if (!RendererCtor) {
-        setStatus('Mode Grafis Statis');
+        setStatus('Mode Grafis Statis', true);
         return;
       }
 
@@ -65,11 +70,11 @@
       }
     } catch (_) {
       canvas.style.display = 'none';
-      setStatus('Mode Grafis Statis');
+      setStatus('Mode Grafis Statis', true);
       return;
     }
 
-    setStatus(backendLabel);
+    setStatus(`${backendLabel} · Jeda`, false);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
@@ -179,12 +184,25 @@
     const embers = new THREE.Points(emberGeometry, emberMaterial);
     scene.add(embers);
 
-    // Smooth scroll & pointer tracking
+    // Smooth scroll, pointer, and pause state tracking
     let targetScroll = 0;
     let currentScroll = 0;
     let pointerX = 0;
     let pointerY = 0;
     let isHidden = document.visibilityState === 'hidden';
+    let isPaused = false;
+
+    const btn = toggleBtn();
+    if (btn) {
+      btn.addEventListener('click', () => {
+        isPaused = !isPaused;
+        btn.setAttribute('aria-pressed', String(isPaused));
+        setStatus(
+          isPaused ? 'Grafis Dijeda · Lanjutkan' : `${backendLabel} · Jeda`,
+          false
+        );
+      });
+    }
 
     function updateScrollTarget() {
       const maxScroll = Math.max(
@@ -222,7 +240,7 @@
       if (event.matches) {
         renderer.setAnimationLoop(null);
         canvas.style.display = 'none';
-        setStatus('Reduced Motion (Statis)');
+        setStatus('Reduced Motion (Statis)', true);
       }
     });
 
@@ -231,7 +249,7 @@
     const startTime = performance.now();
 
     function renderFrame() {
-      if (isHidden) return;
+      if (isHidden || isPaused) return;
 
       const elapsed = (performance.now() - startTime) * 0.001;
       currentScroll += (targetScroll - currentScroll) * 0.07;
@@ -268,7 +286,7 @@
   function handleStaticFallback() {
     const canvas = document.getElementById('pijar-canvas');
     if (canvas) canvas.style.display = 'none';
-    setStatus('Mode Grafis Statis');
+    setStatus('Mode Grafis Statis', true);
   }
 
   if (global.__pijarThreeFailed) {
